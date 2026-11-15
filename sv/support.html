@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Hjälp med KeyHarbor</title>
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<style>
+:root { --bg:#0B1626; --surface:#15233A; --text:#EEF3F8; --muted:#9FB0C5; --accent:#6FA8EB; --line:#22344F; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height:1.6; }
+main { max-width:680px; margin:0 auto; padding:32px 16px 64px; }
+.top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:28px; }
+.brand { display:flex; align-items:center; gap:12px; color:var(--text); text-decoration:none; font-weight:700; font-size:1.25rem; }
+.brand img { width:48px; height:48px; border-radius:11px; display:block; }
+.lang { display:flex; gap:6px; }
+.lang a { color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:600; padding:6px 14px; border-radius:999px; border:1px solid var(--line); }
+.lang a[aria-current="page"] { color:var(--bg); background:var(--accent); border-color:var(--accent); }
+h1 { font-size:1.7rem; line-height:1.25; margin:0 0 6px; }
+.updated { color:var(--muted); font-size:.9rem; margin:0 0 24px; }
+.intro { font-size:1.05rem; margin:0 0 20px; }
+.card { background:var(--surface); border-radius:16px; padding:18px 20px; margin:0 0 12px; }
+.card h2 { font-size:1.02rem; margin:0 0 6px; color:var(--accent); }
+.card p { margin:0; color:var(--text); }
+a { color:var(--accent); }
+.ui { font-weight:700; }
+footer { margin-top:32px; color:var(--muted); font-size:.9rem; }
+footer p { margin:.3em 0; }
+nav.pages { margin-top:8px; }
+nav.pages a { margin-right:16px; }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <span class="brand"><img src="../logo.svg" alt="" width="48" height="48">KeyHarbor</span>
+    <nav class="lang" aria-label="Språk">
+      <a href="support" hreflang="sv" lang="sv" aria-current="page">Svenska</a>
+      <a href="../support" hreflang="en" lang="en">English</a>
+    </nav>
+  </header>
+  <h1>Hjälp med KeyHarbor</h1>
+  <p class="updated">Senast uppdaterad: 15 november 2026</p>
+    <section class="card">
+      <h2>Jag har glömt min PIN-kod</h2>
+      <p>Efter fem fel spärras PIN-koden. Tryck på <span class="ui">Bekräfta med Face ID</span> och välj en ny PIN-kod.</p>
+    </section>
+    <section class="card">
+      <h2>Face ID fungerar inte och jag har glömt PIN-koden</h2>
+      <p>Då behöver du din backupfil. Radera appen, installera den igen, välj en ny PIN-kod och gå till <span class="ui">Inställningar &gt; Importera backup</span>.</p>
+    </section>
+    <section class="card">
+      <h2>Jag ska byta telefon</h2>
+      <p>Gå till <span class="ui">Inställningar &gt; Exportera backup</span> på den gamla telefonen och spara filen. Installera KeyHarbor på den nya, välj en PIN-kod och importera filen.</p>
+    </section>
+    <section class="card">
+      <h2>Jag har glömt lösenordet till min backupfil</h2>
+      <p>Lösenordet går inte att återställa. Kommer du fortfarande in i appen gör du en ny export med ett nytt lösenord.</p>
+    </section>
+    <section class="card">
+      <h2>Jag har köpt appen men den är låst</h2>
+      <p>Gå till <span class="ui">Inställningar &gt; Återställ köp</span>. Du behöver vara inloggad med samma Apple-ID som när du köpte.</p>
+    </section>
+    <section class="card">
+      <h2>Vad händer när provperioden är slut</h2>
+      <p>Du kan fortfarande se, kopiera, söka, exportera och importera dina uppgifter. För att lägga till och ändra låser du upp appen med ett engångsköp.</p>
+    </section>
+    <section class="card">
+      <h2>Skickas mina uppgifter någonstans</h2>
+      <p>Nej. Allt ligger krypterat på din iPhone.</p>
+    </section>
+    <section class="card">
+      <h2>Kontakt</h2>
+      <p><a href="mailto:darosel.apps@gmail.com">darosel.apps@gmail.com</a></p>
+    </section>
+  <footer>
+    <p>KeyHarbor · Darosel.Apps</p>
+    <nav class="pages"><a href="privacy">Sekretesspolicy</a></nav>
+  </footer>
+</main>
+</body>
+</html>
