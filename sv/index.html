@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>KeyHarbor</title>
+<meta name="description" content="KeyHarbor förvarar dina lösenord, kort, anteckningar och kvitton krypterat i din iPhone. Inget skickas någonstans. Betala en gång, ingen prenumeration.">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="sv" href="https://darosel.github.io/keyharbor/sv/">
+<link rel="alternate" hreflang="en" href="https://darosel.github.io/keyharbor/">
+<style>
+:root { --bg:#0B1626; --surface:#15233A; --text:#EEF3F8; --muted:#9FB0C5; --accent:#6FA8EB; --gold:#E2B85C; --line:#22344F; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height:1.6; }
+main { max-width:760px; margin:0 auto; padding:32px 16px 64px; }
+.top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:40px; }
+.brand { display:flex; align-items:center; gap:12px; color:var(--text); text-decoration:none; font-weight:700; font-size:1.25rem; }
+.brand img { width:48px; height:48px; border-radius:11px; display:block; }
+.lang { display:flex; gap:6px; }
+.lang a { color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:600; padding:6px 14px; border-radius:999px; border:1px solid var(--line); }
+.lang a[aria-current="page"] { color:var(--bg); background:var(--accent); border-color:var(--accent); }
+.hero { text-align:center; margin:0 0 44px; }
+.hero img { width:120px; height:120px; border-radius:27px; display:block; margin:0 auto 20px; box-shadow:0 12px 40px rgba(33,69,125,.55); }
+h1 { font-size:clamp(1.9rem, 6vw, 2.6rem); line-height:1.15; margin:0 0 12px; letter-spacing:-.01em; }
+.lead { font-size:1.15rem; color:var(--muted); margin:0 auto 22px; max-width:34em; }
+.badge { display:inline-block; font-weight:700; padding:10px 22px; border-radius:999px; border:1px solid var(--gold); color:var(--gold); }
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin:0 0 40px; }
+.card { background:var(--surface); border-radius:16px; padding:18px 20px; }
+.card h2 { font-size:1.02rem; margin:0 0 6px; color:var(--accent); }
+.card p { margin:0; }
+h2.section { font-size:1.35rem; margin:0 0 14px; }
+.price { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:22px 20px; margin:0 0 40px; }
+.price p { margin:.35em 0; }
+.price strong { color:var(--gold); }
+a { color:var(--accent); }
+footer { margin-top:32px; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); padding-top:20px; }
+footer p { margin:.3em 0; }
+nav.pages a { margin-right:16px; }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <span class="brand"><img src="../logo.svg" alt="" width="48" height="48">KeyHarbor</span>
+    <nav class="lang" aria-label="Språk">
+      <a href="./" hreflang="sv" lang="sv" aria-current="page">Svenska</a>
+      <a href="../" hreflang="en" lang="en">English</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="../logo.svg" alt="KeyHarbors appikon" width="120" height="120">
+    <h1>En trygg hamn för dina lösenord</h1>
+    <p class="lead">KeyHarbor förvarar dina inloggningar, kort, anteckningar och kvitton krypterat i din iPhone. Inget konto, inget moln, ingen prenumeration.</p>
+    <span class="badge">Kommer snart till App Store</span>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Stannar i din iPhone</h2>
+      <p>Allt är krypterat och sparas bara i telefonen. KeyHarbor samlar inte in några uppgifter och skickar ingenting någonstans.</p>
+    </section>
+    <section class="card">
+      <h2>Face ID och PIN-kod</h2>
+      <p>Lås upp med Face ID eller din PIN-kod. Appen låser sig själv och döljer innehållet i appväxlaren.</p>
+    </section>
+    <section class="card">
+      <h2>Skeppsratten</h2>
+      <p>Upp till 26 favoriter, ett tryck bort. Ge dem färger så hittar du rätt med en blick.</p>
+    </section>
+    <section class="card">
+      <h2>Mer än lösenord</h2>
+      <p>Inloggningar, kort, anteckningar och kvitton med garantikoll, allt på ett ställe.</p>
+    </section>
+    <section class="card">
+      <h2>Säkerhetskoll</h2>
+      <p>Hitta svaga, återanvända och gamla lösenord. Kollen görs bara i din enhet.</p>
+    </section>
+    <section class="card">
+      <h2>Starka lösenord</h2>
+      <p>Skapa ett starkt lösenord med ett tryck när du lägger till eller ändrar en inloggning.</p>
+    </section>
+    <section class="card">
+      <h2>Din egen backup</h2>
+      <p>Exportera en krypterad backupfil som skyddas av ett lösenord du väljer. Med den flyttar du till en ny telefon.</p>
+    </section>
+    <section class="card">
+      <h2>10 språk</h2>
+      <p>Svenska, engelska, danska, norska, finska, tyska, franska, spanska, portugisiska och italienska.</p>
+    </section>
+  </div>
+
+  <section class="price">
+    <h2 class="section">Betala en gång</h2>
+    <p><strong>7 dagar gratis.</strong> Allt är öppet under provperioden. Inget kort behövs.</p>
+    <p>Sedan låser ett engångsköp upp KeyHarbor för alltid. Ingen prenumeration.</p>
+    <p>Köper du inte finns dina uppgifter kvar och är säkra: du kan fortfarande se, kopiera, söka, exportera och importera dem.</p>
+  </section>
+
+  <footer>
+    <nav class="pages"><a href="privacy">Sekretesspolicy</a><a href="support">Hjälp</a><a href="mailto:darosel.apps@gmail.com">Kontakt</a></nav>
+    <p>KeyHarbor · Darosel.Apps</p>
+  </footer>
+</main>
+</body>
+</html>

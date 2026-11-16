@@ -5,23 +5,104 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>KeyHarbor</title>
+<meta name="description" content="KeyHarbor keeps your passwords, cards, notes and receipts encrypted on your iPhone. Nothing is sent anywhere. Pay once, no subscription.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="sv" href="https://darosel.github.io/keyharbor/sv/">
+<link rel="alternate" hreflang="en" href="https://darosel.github.io/keyharbor/">
 <style>
-:root { color-scheme: dark; }
-body { margin:0; background:#0B1626; color:#EEF3F8; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height:1.6; }
-main { max-width:680px; margin:0 auto; padding:48px 16px; }
-img { width:64px; height:64px; border-radius:14px; display:block; margin-bottom:16px; }
-.card { background:#15233A; border-radius:16px; padding:18px 20px; margin:0 0 12px; }
-a { color:#6FA8EB; }
-p { margin:.3em 0; }
+:root { --bg:#0B1626; --surface:#15233A; --text:#EEF3F8; --muted:#9FB0C5; --accent:#6FA8EB; --gold:#E2B85C; --line:#22344F; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height:1.6; }
+main { max-width:760px; margin:0 auto; padding:32px 16px 64px; }
+.top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:40px; }
+.brand { display:flex; align-items:center; gap:12px; color:var(--text); text-decoration:none; font-weight:700; font-size:1.25rem; }
+.brand img { width:48px; height:48px; border-radius:11px; display:block; }
+.lang { display:flex; gap:6px; }
+.lang a { color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:600; padding:6px 14px; border-radius:999px; border:1px solid var(--line); }
+.lang a[aria-current="page"] { color:var(--bg); background:var(--accent); border-color:var(--accent); }
+.hero { text-align:center; margin:0 0 44px; }
+.hero img { width:120px; height:120px; border-radius:27px; display:block; margin:0 auto 20px; box-shadow:0 12px 40px rgba(33,69,125,.55); }
+h1 { font-size:clamp(1.9rem, 6vw, 2.6rem); line-height:1.15; margin:0 0 12px; letter-spacing:-.01em; }
+.lead { font-size:1.15rem; color:var(--muted); margin:0 auto 22px; max-width:34em; }
+.badge { display:inline-block; font-weight:700; padding:10px 22px; border-radius:999px; border:1px solid var(--gold); color:var(--gold); }
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin:0 0 40px; }
+.card { background:var(--surface); border-radius:16px; padding:18px 20px; }
+.card h2 { font-size:1.02rem; margin:0 0 6px; color:var(--accent); }
+.card p { margin:0; }
+h2.section { font-size:1.35rem; margin:0 0 14px; }
+.price { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:22px 20px; margin:0 0 40px; }
+.price p { margin:.35em 0; }
+.price strong { color:var(--gold); }
+a { color:var(--accent); }
+footer { margin-top:32px; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); padding-top:20px; }
+footer p { margin:.3em 0; }
+nav.pages a { margin-right:16px; }
 </style>
 </head>
 <body>
 <main>
-  <img src="logo.svg" alt="" width="64" height="64">
-  <h1>KeyHarbor</h1>
-  <div class="card"><p><a href="privacy">Privacy Policy</a> · <a href="support">Help</a> (English)</p></div>
-  <div class="card" lang="sv"><p><a href="sv/privacy">Sekretesspolicy</a> · <a href="sv/support">Hjälp</a> (svenska)</p></div>
+  <header class="top">
+    <span class="brand"><img src="logo.svg" alt="" width="48" height="48">KeyHarbor</span>
+    <nav class="lang" aria-label="Language">
+      <a href="sv/" hreflang="sv" lang="sv">Svenska</a>
+      <a href="./" hreflang="en" lang="en" aria-current="page">English</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="logo.svg" alt="KeyHarbor app icon" width="120" height="120">
+    <h1>A safe harbor for your passwords</h1>
+    <p class="lead">KeyHarbor keeps your logins, cards, notes and receipts encrypted on your iPhone. No account, no cloud, no subscription.</p>
+    <span class="badge">Coming soon to the App Store</span>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Stays on your iPhone</h2>
+      <p>Everything is encrypted and stored only on your phone. KeyHarbor collects no data and sends nothing anywhere.</p>
+    </section>
+    <section class="card">
+      <h2>Face ID and PIN</h2>
+      <p>Unlock with Face ID or your PIN. The app locks itself and hides its contents in the app switcher.</p>
+    </section>
+    <section class="card">
+      <h2>The ship wheel</h2>
+      <p>Up to 26 favorites, one tap away. Give them colors so you find the right one at a glance.</p>
+    </section>
+    <section class="card">
+      <h2>More than passwords</h2>
+      <p>Logins, cards, notes and receipts with warranty tracking, all in one place.</p>
+    </section>
+    <section class="card">
+      <h2>Security check</h2>
+      <p>Find weak, reused and old passwords. The check runs only on your device.</p>
+    </section>
+    <section class="card">
+      <h2>Strong passwords</h2>
+      <p>Create a strong password with one tap when you add or change a login.</p>
+    </section>
+    <section class="card">
+      <h2>Your own backup</h2>
+      <p>Export an encrypted backup file protected by a password you choose. Use it to move to a new phone.</p>
+    </section>
+    <section class="card">
+      <h2>10 languages</h2>
+      <p>English, Swedish, Danish, Norwegian, Finnish, German, French, Spanish, Portuguese and Italian.</p>
+    </section>
+  </div>
+
+  <section class="price">
+    <h2 class="section">Pay once</h2>
+    <p><strong>7 days free.</strong> Everything is open during the trial. No card needed.</p>
+    <p>Then a one-time purchase unlocks KeyHarbor forever. No subscription.</p>
+    <p>If you don’t buy, your data stays safe: you can still view, copy, search, export and import it.</p>
+  </section>
+
+  <footer>
+    <nav class="pages"><a href="privacy">Privacy Policy</a><a href="support">Help</a><a href="mailto:darosel.apps@gmail.com">Contact</a></nav>
+    <p>KeyHarbor · Darosel.Apps</p>
+  </footer>
 </main>
 </body>
 </html>
