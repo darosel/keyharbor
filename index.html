@@ -42,6 +42,21 @@ nav.pages a { margin-right:16px; }
 .store-badge img { height:54px; width:auto; display:block; }
 .store-badge:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
 .more-apps { text-align:center; margin:0; }
+.preview { display:flex; justify-content:center; margin:0 0 56px; }
+.preview video { display:block; width:100%; max-width:300px; height:auto; aspect-ratio:886/1920; border-radius:40px; background:#000; border:1px solid var(--line); box-shadow:0 18px 50px rgba(0,0,0,.5), 0 0 0 6px rgba(111,168,235,.06); }
+.feature { display:grid; grid-template-columns:260px 1fr; gap:44px; align-items:center; margin:0 0 56px; }
+.feature.flip { grid-template-columns:1fr 260px; }
+.feature.flip .shot { order:2; }
+.feature .shot img { display:block; width:100%; height:auto; border-radius:28px; border:1px solid var(--line); box-shadow:0 14px 40px rgba(0,0,0,.45); }
+.feature h2 { font-size:1.35rem; margin:0 0 8px; color:var(--accent); }
+.feature p { margin:0; font-size:1.05rem; }
+.grid.text { margin-bottom:56px; }
+@media (max-width:640px) {
+  .feature, .feature.flip { grid-template-columns:1fr; gap:18px; text-align:center; margin-bottom:48px; }
+  .feature.flip .shot { order:0; }
+  .feature .shot { max-width:260px; margin:0 auto; }
+  .preview video { max-width:270px; border-radius:36px; }
+}
 .more-apps a { display:inline-block; font-weight:600; text-decoration:none; padding:10px 20px; border-radius:999px; border:1px solid var(--line); }
 </style>
 </head>
@@ -62,26 +77,51 @@ nav.pages a { margin-right:16px; }
     <a class="store-badge" href="https://apps.apple.com/app/id6826891740" aria-label="Download KeyHarbor on the App Store"><img src="download-on-the-app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
   </section>
 
-  <div class="grid">
+  <div class="preview">
+    <video src="assets/preview.mp4" poster="assets/screens/en/01-wheel.jpg" width="886" height="1920" autoplay muted loop playsinline preload="auto" aria-label="KeyHarbor preview video"></video>
+  </div>
+
+  <section class="feature">
+    <div class="shot"><img src="assets/screens/en/01-wheel.jpg" alt="The ship wheel with 26 favorites as colored letters around the helm" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2>The ship wheel</h2><p>Up to 26 favorites, one tap away. Place each one exactly where you want it, and leave gaps if you like.</p></div>
+  </section>
+  <section class="feature flip">
+    <div class="shot"><img src="assets/screens/en/02-receipt.jpg" alt="A receipt for a TV with a photo of the receipt, warranty and right-to-claim dates" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2>Receipts</h2><p>Save the receipt with a photo and zoom in on every digit. See how long the warranty and the right to claim last.</p></div>
+  </section>
+  <section class="feature">
+    <div class="shot"><img src="assets/screens/en/03-lock.jpg" alt="The lock screen with Face ID and a keypad for the PIN code" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2>Face ID, Touch ID and PIN</h2><p>Unlock with Face ID, Touch ID or your PIN. The app locks itself and hides its contents in the app switcher.</p></div>
+  </section>
+  <section class="feature flip">
+    <div class="shot"><img src="assets/screens/en/04-list.jpg" alt="The list of logins, with a small wheel next to each favorite" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2>The list</h2><p>Everything in one place. A small wheel shows which ones are favorites.</p></div>
+  </section>
+  <section class="feature">
+    <div class="shot"><img src="assets/screens/en/08-delete-several.jpg" alt="The list with four logins selected and the Color, Favorite and Delete buttons" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2>Select several</h2><p>Select several at once to change their color, add or remove favorites, or delete them.</p></div>
+  </section>
+  <section class="feature flip">
+    <div class="shot"><img src="assets/screens/en/05-colors.jpg" alt="Colors: the favorites with the chosen color light up in the wheel" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2>Colors</h2><p>Give them colors so you find the right one at a glance. Pick a color and its favorites light up in the wheel.</p></div>
+  </section>
+  <section class="feature">
+    <div class="shot"><img src="assets/screens/en/06-card.jpg" alt="A payment card with the number hidden and a button to show the card details" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2>Cards</h2><p>Card number and CVC are shown only after Face ID, Touch ID or your PIN.</p></div>
+  </section>
+  <section class="feature flip">
+    <div class="shot"><img src="assets/screens/en/07-security-check.jpg" alt="The security check: all passwords are strong and unique, 100 out of 100" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2>Security check</h2><p>Find weak, reused and old passwords. The check runs only on your device.</p></div>
+  </section>
+
+  <div class="grid text">
     <section class="card">
       <h2>Stays on your iPhone</h2>
       <p>Everything is encrypted and stored only on your phone. KeyHarbor collects no data and sends nothing anywhere.</p>
     </section>
     <section class="card">
-      <h2>Face ID, Touch ID and PIN</h2>
-      <p>Unlock with Face ID, Touch ID or your PIN. The app locks itself and hides its contents in the app switcher.</p>
-    </section>
-    <section class="card">
-      <h2>The ship wheel</h2>
-      <p>Up to 26 favorites, one tap away. Give them colors so you find the right one at a glance.</p>
-    </section>
-    <section class="card">
       <h2>More than passwords</h2>
       <p>Logins, cards, notes and receipts with warranty tracking, all in one place.</p>
-    </section>
-    <section class="card">
-      <h2>Security check</h2>
-      <p>Find weak, reused and old passwords. The check runs only on your device.</p>
     </section>
     <section class="card">
       <h2>Strong passwords</h2>
@@ -92,10 +132,15 @@ nav.pages a { margin-right:16px; }
       <p>Export an encrypted backup file protected by a password you choose. Use it to move to a new phone.</p>
     </section>
     <section class="card">
-      <h2>10 languages</h2>
-      <p>English, Swedish, Danish, Norwegian, Finnish, German, French, Spanish, Portuguese and Italian.</p>
+      <h2>Notes</h2>
+      <p>Wi‑Fi with a QR code for guests, codes, documents with a countdown to the expiry date, and photos on your notes.</p>
     </section>
   </div>
+
+  <section class="feature">
+    <div class="shot"><img src="assets/screens/en/09-languages.jpg" alt="The language list in the app with ten languages" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2>10 languages</h2><p>English, Swedish, Danish, Norwegian, Finnish, German, French, Spanish, Portuguese and Italian.</p></div>
+  </section>
 
   <section class="price">
     <h2 class="section">Pay once</h2>

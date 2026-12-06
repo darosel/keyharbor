@@ -42,6 +42,21 @@ nav.pages a { margin-right:16px; }
 .store-badge img { height:54px; width:auto; display:block; }
 .store-badge:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
 .more-apps { text-align:center; margin:0; }
+.preview { display:flex; justify-content:center; margin:0 0 56px; }
+.preview video { display:block; width:100%; max-width:300px; height:auto; aspect-ratio:886/1920; border-radius:40px; background:#000; border:1px solid var(--line); box-shadow:0 18px 50px rgba(0,0,0,.5), 0 0 0 6px rgba(111,168,235,.06); }
+.feature { display:grid; grid-template-columns:260px 1fr; gap:44px; align-items:center; margin:0 0 56px; }
+.feature.flip { grid-template-columns:1fr 260px; }
+.feature.flip .shot { order:2; }
+.feature .shot img { display:block; width:100%; height:auto; border-radius:28px; border:1px solid var(--line); box-shadow:0 14px 40px rgba(0,0,0,.45); }
+.feature h2 { font-size:1.35rem; margin:0 0 8px; color:var(--accent); }
+.feature p { margin:0; font-size:1.05rem; }
+.grid.text { margin-bottom:56px; }
+@media (max-width:640px) {
+  .feature, .feature.flip { grid-template-columns:1fr; gap:18px; text-align:center; margin-bottom:48px; }
+  .feature.flip .shot { order:0; }
+  .feature .shot { max-width:260px; margin:0 auto; }
+  .preview video { max-width:270px; border-radius:36px; }
+}
 .more-apps a { display:inline-block; font-weight:600; text-decoration:none; padding:10px 20px; border-radius:999px; border:1px solid var(--line); }
 </style>
 </head>
@@ -62,26 +77,51 @@ nav.pages a { margin-right:16px; }
     <a class="store-badge" href="https://apps.apple.com/app/id6826891740" aria-label="Hämta KeyHarbor i App Store"><img src="../download-on-the-app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
   </section>
 
-  <div class="grid">
+  <div class="preview">
+    <video src="../assets/preview.mp4" poster="../assets/screens/sv/01-ratten.jpg" width="886" height="1920" autoplay muted loop playsinline preload="auto" aria-label="Förhandsvideo av KeyHarbor"></video>
+  </div>
+
+  <section class="feature">
+    <div class="shot"><img src="../assets/screens/sv/01-ratten.jpg" alt="Skeppsratten med 26 favoriter som färgade bokstäver runt ratten" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2>Skeppsratten</h2><p>Upp till 26 favoriter, ett tryck bort. Placera varje favorit precis där du vill ha den och lämna gärna luckor.</p></div>
+  </section>
+  <section class="feature flip">
+    <div class="shot"><img src="../assets/screens/sv/02-kvitto.jpg" alt="Ett kvitto för en tv med foto av kvittot, garanti och reklamationsrätt" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2>Kvitton</h2><p>Spara kvittot med foto och zooma in på varje siffra. Se hur länge garantin och reklamationsrätten gäller.</p></div>
+  </section>
+  <section class="feature">
+    <div class="shot"><img src="../assets/screens/sv/03-las.jpg" alt="Låsskärmen med Face ID och knappsats för PIN-koden" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2>Face ID, Touch ID och PIN-kod</h2><p>Lås upp med Face ID, Touch ID eller din PIN-kod. Appen låser sig själv och döljer innehållet i appväxlaren.</p></div>
+  </section>
+  <section class="feature flip">
+    <div class="shot"><img src="../assets/screens/sv/04-lista.jpg" alt="Listan med inloggningar, med en liten ratt vid varje favorit" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2>Listan</h2><p>Allt på ett ställe. En liten ratt visar vilka som är favoriter.</p></div>
+  </section>
+  <section class="feature">
+    <div class="shot"><img src="../assets/screens/sv/08-ta-bort-flera.jpg" alt="Listan med fyra valda inloggningar och knapparna Färg, Favorit och Radera" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2>Välj flera</h2><p>Välj flera på en gång för att byta färg, lägga till eller ta bort favoriter eller radera.</p></div>
+  </section>
+  <section class="feature flip">
+    <div class="shot"><img src="../assets/screens/sv/05-farger.jpg" alt="Färger: favoriterna med den valda färgen lyser i ratten" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2>Färger</h2><p>Ge dem färger så hittar du rätt med en blick. Välj en färg så lyser dess favoriter i ratten.</p></div>
+  </section>
+  <section class="feature">
+    <div class="shot"><img src="../assets/screens/sv/06-kort.jpg" alt="Ett betalkort med dolt nummer och en knapp för att visa kortuppgifterna" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2>Kort</h2><p>Kortnummer och CVC visas först efter Face ID, Touch ID eller din PIN-kod.</p></div>
+  </section>
+  <section class="feature flip">
+    <div class="shot"><img src="../assets/screens/sv/07-sakerhetskoll.jpg" alt="Säkerhetskollen: alla lösenord är starka och unika, 100 av 100" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2>Säkerhetskoll</h2><p>Hitta svaga, återanvända och gamla lösenord. Kollen görs bara i din enhet.</p></div>
+  </section>
+
+  <div class="grid text">
     <section class="card">
       <h2>Stannar i din iPhone</h2>
       <p>Allt är krypterat och sparas bara i telefonen. KeyHarbor samlar inte in några uppgifter och skickar ingenting någonstans.</p>
     </section>
     <section class="card">
-      <h2>Face ID, Touch ID och PIN-kod</h2>
-      <p>Lås upp med Face ID, Touch ID eller din PIN-kod. Appen låser sig själv och döljer innehållet i appväxlaren.</p>
-    </section>
-    <section class="card">
-      <h2>Skeppsratten</h2>
-      <p>Upp till 26 favoriter, ett tryck bort. Ge dem färger så hittar du rätt med en blick.</p>
-    </section>
-    <section class="card">
       <h2>Mer än lösenord</h2>
       <p>Inloggningar, kort, anteckningar och kvitton med garantikoll, allt på ett ställe.</p>
-    </section>
-    <section class="card">
-      <h2>Säkerhetskoll</h2>
-      <p>Hitta svaga, återanvända och gamla lösenord. Kollen görs bara i din enhet.</p>
     </section>
     <section class="card">
       <h2>Starka lösenord</h2>
@@ -92,10 +132,15 @@ nav.pages a { margin-right:16px; }
       <p>Exportera en krypterad backupfil som skyddas av ett lösenord du väljer. Med den flyttar du till en ny telefon.</p>
     </section>
     <section class="card">
-      <h2>10 språk</h2>
-      <p>Svenska, engelska, danska, norska, finska, tyska, franska, spanska, portugisiska och italienska.</p>
+      <h2>Anteckningar</h2>
+      <p>Wi‑Fi med QR-kod för gäster, koder, dokument med nedräkning till giltighetsdatum och foto på anteckningar.</p>
     </section>
   </div>
+
+  <section class="feature">
+    <div class="shot"><img src="../assets/screens/sv/09-sprak.jpg" alt="Språklistan i appen med tio språk" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2>10 språk</h2><p>Svenska, engelska, danska, norska, finska, tyska, franska, spanska, portugisiska och italienska.</p></div>
+  </section>
 
   <section class="price">
     <h2 class="section">Betala en gång</h2>
