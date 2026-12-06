@@ -38,6 +38,11 @@ a { color:var(--accent); }
 footer { margin-top:32px; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); padding-top:20px; }
 footer p { margin:.3em 0; }
 nav.pages a { margin-right:16px; }
+.store-badge { display:inline-block; line-height:0; border-radius:10px; }
+.store-badge img { height:54px; width:auto; display:block; }
+.store-badge:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+.more-apps { text-align:center; margin:0; }
+.more-apps a { display:inline-block; font-weight:600; text-decoration:none; padding:10px 20px; border-radius:999px; border:1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -54,7 +59,7 @@ nav.pages a { margin-right:16px; }
     <img src="../logo.svg" alt="KeyHarbors appikon" width="120" height="120">
     <h1>En trygg hamn för dina lösenord</h1>
     <p class="lead">KeyHarbor förvarar dina inloggningar, kort, anteckningar och kvitton krypterat i din iPhone. Inget konto, inget moln, ingen prenumeration.</p>
-    <span class="badge">Kommer snart till App Store</span>
+    <a class="store-badge" href="https://apps.apple.com/app/id6826891740" aria-label="Hämta KeyHarbor i App Store"><img src="../download-on-the-app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
   </section>
 
   <div class="grid">
@@ -94,10 +99,12 @@ nav.pages a { margin-right:16px; }
 
   <section class="price">
     <h2 class="section">Betala en gång</h2>
-    <p><strong>7 dagar gratis.</strong> Allt är öppet under provperioden. Inget kort behövs.</p>
-    <p>Sedan låser ett engångsköp upp KeyHarbor för alltid. Ingen prenumeration.</p>
+    <p><strong>7 dagar gratis, sedan ett engångsköp på 79 kr. Ingen prenumeration.</strong></p>
+    <p>Allt är öppet under provperioden. Inget kort behövs. Köpet låser upp KeyHarbor för alltid.</p>
     <p>Köper du inte finns dina uppgifter kvar och är säkra: du kan fortfarande se, kopiera, söka, exportera och importera dem.</p>
   </section>
+
+  <p class="more-apps"><a href="https://darosel.github.io/darosel-apps/">Fler appar från Darosel.Apps</a></p>
 
   <footer>
     <nav class="pages"><a href="privacy">Sekretesspolicy</a><a href="support">Hjälp</a><a href="mailto:darosel.apps@gmail.com">Kontakt</a></nav>

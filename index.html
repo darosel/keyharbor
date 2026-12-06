@@ -38,6 +38,11 @@ a { color:var(--accent); }
 footer { margin-top:32px; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); padding-top:20px; }
 footer p { margin:.3em 0; }
 nav.pages a { margin-right:16px; }
+.store-badge { display:inline-block; line-height:0; border-radius:10px; }
+.store-badge img { height:54px; width:auto; display:block; }
+.store-badge:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+.more-apps { text-align:center; margin:0; }
+.more-apps a { display:inline-block; font-weight:600; text-decoration:none; padding:10px 20px; border-radius:999px; border:1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -54,7 +59,7 @@ nav.pages a { margin-right:16px; }
     <img src="logo.svg" alt="KeyHarbor app icon" width="120" height="120">
     <h1>A safe harbor for your passwords</h1>
     <p class="lead">KeyHarbor keeps your logins, cards, notes and receipts encrypted on your iPhone. No account, no cloud, no subscription.</p>
-    <span class="badge">Coming soon to the App Store</span>
+    <a class="store-badge" href="https://apps.apple.com/app/id6826891740" aria-label="Download KeyHarbor on the App Store"><img src="download-on-the-app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
   </section>
 
   <div class="grid">
@@ -94,10 +99,12 @@ nav.pages a { margin-right:16px; }
 
   <section class="price">
     <h2 class="section">Pay once</h2>
-    <p><strong>7 days free.</strong> Everything is open during the trial. No card needed.</p>
-    <p>Then a one-time purchase unlocks KeyHarbor forever. No subscription.</p>
+    <p><strong>7 days free, then a one-time purchase (79 SEK in Sweden, local price elsewhere). No subscription.</strong></p>
+    <p>Everything is open during the trial. No card needed. The purchase unlocks KeyHarbor forever.</p>
     <p>If you don’t buy, your data stays safe: you can still view, copy, search, export and import it.</p>
   </section>
+
+  <p class="more-apps"><a href="https://darosel.github.io/darosel-apps/">More apps from Darosel.Apps</a></p>
 
   <footer>
     <nav class="pages"><a href="privacy">Privacy Policy</a><a href="support">Help</a><a href="mailto:darosel.apps@gmail.com">Contact</a></nav>
