@@ -29,12 +29,17 @@
 html { -webkit-text-size-adjust: 100%; }
 body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height:1.6; }
 main { max-width:760px; margin:0 auto; padding:32px 16px 64px; }
-.top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:40px; }
-.brand { display:flex; align-items:center; gap:12px; color:var(--text); text-decoration:none; font-weight:700; font-size:1.25rem; }
-.brand img { width:48px; height:48px; border-radius:11px; display:block; }
-.lang { display:flex; flex-wrap:wrap; gap:6px; }
-.lang button { background:none; color:var(--muted); cursor:pointer; font:inherit; font-size:.9rem; font-weight:600; padding:6px 14px; border-radius:999px; border:1px solid var(--line); }
-.lang button[aria-pressed="true"] { color:var(--bg); background:var(--accent); border-color:var(--accent); }
+.name { font-weight:700; font-size:1.25rem; margin:0 0 14px; }
+/* Topplist, språkknapp och sidfot: samma som på WeekSparks, Dictamens och CarSeeks sidor, i KeyHarbors färger */
+.topbar { position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; padding:12px 20px;
+  background:rgba(11,22,38,.78); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid rgba(255,255,255,.06); font-size:14px; line-height:normal; }
+.topbar .home { text-decoration:none; color:var(--muted); }
+.topbar .home:hover { color:var(--accent); }
+.lang { display:inline-flex; border:1px solid rgba(111,168,235,.45); border-radius:999px; overflow:hidden; }
+.lang button { background:none; border:0; padding:5px 12px; font:inherit; font-weight:700; font-size:13px; letter-spacing:.04em; color:var(--muted); cursor:pointer; }
+.lang button[aria-pressed="true"] { background:rgba(111,168,235,.18); color:var(--accent); }
+.lang button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+@media (max-width:400px) { .topbar { padding:12px 14px; } .lang button { padding:5px 8px; } }
 .hero { text-align:center; margin:0 0 44px; }
 .hero img { width:120px; height:120px; border-radius:27px; display:block; margin:0 auto 20px; box-shadow:0 12px 40px rgba(33,69,125,.55); }
 h1 { font-size:clamp(1.9rem, 6vw, 2.6rem); line-height:1.15; margin:0 0 12px; letter-spacing:-.01em; }
@@ -49,13 +54,14 @@ h2.section { font-size:1.35rem; margin:0 0 14px; }
 .price p { margin:.35em 0; }
 .price strong { color:var(--gold); }
 a { color:var(--accent); }
-footer { margin-top:32px; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); padding-top:20px; }
-footer p { margin:.3em 0; }
-nav.pages a { margin-right:16px; }
+footer { margin-top:44px; text-align:center; color:var(--muted); font-size:13px; line-height:1.8; }
+footer p { margin:24px 0 0; }
+footer a { color:var(--muted); }
+footer .more { display:inline-block; font-size:14px; text-decoration:none; }
+footer a:hover { color:var(--accent); }
 .store-badge { display:inline-block; line-height:0; border-radius:10px; }
 .store-badge img { height:54px; width:auto; display:block; }
 .store-badge:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
-.more-apps { text-align:center; margin:0; }
 .preview { display:flex; justify-content:center; margin:0 0 56px; }
 .preview video { display:block; width:100%; max-width:300px; height:auto; aspect-ratio:886/1920; border-radius:40px; background:#000; border:1px solid var(--line); box-shadow:0 18px 50px rgba(0,0,0,.5), 0 0 0 6px rgba(111,168,235,.06); }
 .feature { display:grid; grid-template-columns:260px 1fr; gap:44px; align-items:center; margin:0 0 56px; }
@@ -71,25 +77,15 @@ nav.pages a { margin-right:16px; }
   .feature .shot { max-width:260px; margin:0 auto; }
   .preview video { max-width:270px; border-radius:36px; }
 }
-.more-apps a { display:inline-block; font-weight:600; text-decoration:none; padding:10px 20px; border-radius:999px; border:1px solid var(--line); }
 [hidden] { display:none !important; }
 </style>
 </head>
 <body>
+<div class="topbar"><a class="home" data-hub href="https://daroselapps.com/">‹ Darosel.Apps</a><span class="lang" role="group" aria-label="Language" data-aria-sv="Språk" data-aria-fi="Kieli" data-aria-nb="Språk" data-aria-da="Sprog" data-aria-en="Language"><button type="button" data-lang="sv" lang="sv" aria-label="Svenska">SV</button><button type="button" data-lang="fi" lang="fi" aria-label="Suomi">FI</button><button type="button" data-lang="nb" lang="nb" aria-label="Norsk">NO</button><button type="button" data-lang="da" lang="da" aria-label="Dansk">DA</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></span></div>
 <main>
-  <header class="top">
-    <span class="brand"><img src="logo.svg" alt="" width="48" height="48">KeyHarbor</span>
-    <nav class="lang" aria-label="Language" data-aria-sv="Språk" data-aria-fi="Kieli" data-aria-nb="Språk" data-aria-da="Sprog" data-aria-en="Language">
-      <button type="button" data-lang="sv" lang="sv" aria-label="Svenska">Svenska</button>
-      <button type="button" data-lang="fi" lang="fi" aria-label="Suomi">Suomi</button>
-      <button type="button" data-lang="nb" lang="nb" aria-label="Norsk">Norsk</button>
-      <button type="button" data-lang="da" lang="da" aria-label="Dansk">Dansk</button>
-      <button type="button" data-lang="en" lang="en" aria-label="English">English</button>
-    </nav>
-  </header>
-
   <section class="hero">
     <img src="logo.svg" alt="KeyHarbor app icon" data-alt-sv="KeyHarbors appikon" data-alt-fi="KeyHarborin kuvake" data-alt-nb="KeyHarbors appikon" data-alt-da="KeyHarbors appikon" data-alt-en="KeyHarbor app icon" width="120" height="120">
+    <div class="name">KeyHarbor</div>
     <h1><span lang="sv" data-l="sv" hidden>En trygg hamn för dina lösenord</span><span lang="fi" data-l="fi" hidden>Turvallinen satama salasanoillesi</span><span lang="nb" data-l="nb" hidden>En trygg havn for passordene dine</span><span lang="da" data-l="da" hidden>En tryg havn til dine adgangskoder</span><span lang="en" data-l="en">A safe harbor for your passwords</span></h1>
     <p class="lead"><span lang="sv" data-l="sv" hidden>KeyHarbor förvarar dina inloggningar, kort, anteckningar och kvitton krypterat i din iPhone. Inget konto, inget moln, ingen prenumeration.</span><span lang="fi" data-l="fi" hidden>KeyHarbor säilyttää kirjautumistietosi, korttisi, muistiinpanosi ja kuittisi salattuina iPhonessasi. Ei tiliä, ei pilveä, ei tilausta.</span><span lang="nb" data-l="nb" hidden>KeyHarbor oppbevarer påloggingene, kortene, notatene og kvitteringene dine kryptert på iPhonen din. Ingen konto, ingen sky, ingen abonnement.</span><span lang="da" data-l="da" hidden>KeyHarbor opbevarer dine logins, kort, noter og kvitteringer krypteret på din iPhone. Ingen konto, ingen sky, intet abonnement.</span><span lang="en" data-l="en">KeyHarbor keeps your logins, cards, notes and receipts encrypted on your iPhone. No account, no cloud, no subscription.</span></p>
     <a class="store-badge" href="https://apps.apple.com/app/id6826891740" aria-label="Download KeyHarbor on the App Store" data-aria-sv="Hämta KeyHarbor i App Store" data-aria-fi="Lataa KeyHarbor App Storesta" data-aria-nb="Last ned KeyHarbor fra App Store" data-aria-da="Hent KeyHarbor i App Store" data-aria-en="Download KeyHarbor on the App Store"><img class="storebadge" data-dir="assets/badges/" src="assets/badges/app-store-en.svg" alt="Download on the App Store" data-alt-sv="Hämta i App Store" data-alt-fi="Lataa App Storesta" data-alt-nb="Last ned fra App Store" data-alt-da="Hent i App Store" data-alt-en="Download on the App Store" width="162" height="54"></a>
@@ -167,11 +163,9 @@ nav.pages a { margin-right:16px; }
     <p><span lang="sv" data-l="sv" hidden>Köper du inte finns dina uppgifter kvar och är säkra: du kan fortfarande se, kopiera, söka, exportera och importera dem.</span><span lang="fi" data-l="fi" hidden>Jos et osta, tietosi ovat edelleen turvassa: voit yhä katsoa, kopioida, hakea, viedä ja tuoda niitä.</span><span lang="nb" data-l="nb" hidden>Kjøper du ikke, er opplysningene dine fortsatt trygge: Du kan fremdeles se, kopiere, søke i, eksportere og importere dem.</span><span lang="da" data-l="da" hidden>Køber du ikke, er dine oplysninger stadig i sikkerhed: Du kan fortsat se, kopiere, søge i, eksportere og importere dem.</span><span lang="en" data-l="en">If you don’t buy, your data stays safe: you can still view, copy, search, export and import it.</span></p>
   </section>
 
-  <p class="more-apps"><a href="https://darosel.github.io/darosel-apps/"><span lang="sv" data-l="sv" hidden>Fler appar från Darosel.Apps</span><span lang="fi" data-l="fi" hidden>Lisää appeja: Darosel.Apps</span><span lang="nb" data-l="nb" hidden>Flere apper fra Darosel.Apps</span><span lang="da" data-l="da" hidden>Flere apps fra Darosel.Apps</span><span lang="en" data-l="en">More apps from Darosel.Apps</span></a></p>
-
   <footer>
-    <nav class="pages"><a href="privacy"><span lang="sv" data-l="sv" hidden>Sekretesspolicy</span><span lang="fi" data-l="fi" hidden>Tietosuojakäytäntö</span><span lang="nb" data-l="nb" hidden>Personvernerklæring</span><span lang="da" data-l="da" hidden>Privatlivspolitik</span><span lang="en" data-l="en">Privacy Policy</span></a><a href="support"><span lang="sv" data-l="sv" hidden>Hjälp</span><span lang="fi" data-l="fi" hidden>Ohje</span><span lang="nb" data-l="nb" hidden>Hjelp</span><span lang="da" data-l="da" hidden>Hjælp</span><span lang="en" data-l="en">Help</span></a><a href="mailto:darosel.apps@gmail.com"><span lang="sv" data-l="sv" hidden>Kontakt</span><span lang="fi" data-l="fi" hidden>Yhteystiedot</span><span lang="nb" data-l="nb" hidden>Kontakt</span><span lang="da" data-l="da" hidden>Kontakt</span><span lang="en" data-l="en">Contact</span></a></nav>
-    <p>KeyHarbor · Darosel.Apps</p>
+    <a class="more" data-hub href="https://daroselapps.com/"><span lang="sv" data-l="sv" hidden>Fler appar från Darosel.Apps ›</span><span lang="fi" data-l="fi" hidden>Lisää sovelluksia: Darosel.Apps ›</span><span lang="nb" data-l="nb" hidden>Flere apper fra Darosel.Apps ›</span><span lang="da" data-l="da" hidden>Flere apps fra Darosel.Apps ›</span><span lang="en" data-l="en">More apps from Darosel.Apps ›</span></a>
+    <p>© 2026 KeyHarbor · <a href="privacy"><span lang="sv" data-l="sv" hidden>Sekretesspolicy</span><span lang="fi" data-l="fi" hidden>Tietosuojakäytäntö</span><span lang="nb" data-l="nb" hidden>Personvernerklæring</span><span lang="da" data-l="da" hidden>Privatlivspolitik</span><span lang="en" data-l="en">Privacy Policy</span></a> · <a href="support"><span lang="sv" data-l="sv" hidden>Hjälp</span><span lang="fi" data-l="fi" hidden>Ohje</span><span lang="nb" data-l="nb" hidden>Hjelp</span><span lang="da" data-l="da" hidden>Hjælp</span><span lang="en" data-l="en">Help</span></a> · <a data-hub href="https://daroselapps.com/">Darosel.Apps</a><br><a href="mailto:darosel.apps@gmail.com">darosel.apps@gmail.com</a></p>
   </footer>
 </main>
 <script src="assets/lang.js"></script>

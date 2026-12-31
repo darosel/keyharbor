@@ -32,9 +32,16 @@ main { max-width:680px; margin:0 auto; padding:32px 16px 64px; }
 .top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:28px; }
 .brand { display:flex; align-items:center; gap:12px; color:var(--text); text-decoration:none; font-weight:700; font-size:1.25rem; }
 .brand img { width:48px; height:48px; border-radius:11px; display:block; }
-.lang { display:flex; flex-wrap:wrap; gap:6px; }
-.lang button { background:none; color:var(--muted); cursor:pointer; font:inherit; font-size:.9rem; font-weight:600; padding:6px 14px; border-radius:999px; border:1px solid var(--line); }
-.lang button[aria-pressed="true"] { color:var(--bg); background:var(--accent); border-color:var(--accent); }
+/* Topplist, språkknapp och sidfot: samma som på WeekSparks, Dictamens och CarSeeks sidor, i KeyHarbors färger */
+.topbar { position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; padding:12px 20px;
+  background:rgba(11,22,38,.78); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid rgba(255,255,255,.06); font-size:14px; line-height:normal; }
+.topbar .home { text-decoration:none; color:var(--muted); }
+.topbar .home:hover { color:var(--accent); }
+.lang { display:inline-flex; border:1px solid rgba(111,168,235,.45); border-radius:999px; overflow:hidden; }
+.lang button { background:none; border:0; padding:5px 12px; font:inherit; font-weight:700; font-size:13px; letter-spacing:.04em; color:var(--muted); cursor:pointer; }
+.lang button[aria-pressed="true"] { background:rgba(111,168,235,.18); color:var(--accent); }
+.lang button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+@media (max-width:400px) { .topbar { padding:12px 14px; } .lang button { padding:5px 8px; } }
 h1 { font-size:1.7rem; line-height:1.25; margin:0 0 6px; }
 .updated { color:var(--muted); font-size:.9rem; margin:0 0 24px; }
 .intro { font-size:1.05rem; margin:0 0 20px; }
@@ -43,24 +50,19 @@ h1 { font-size:1.7rem; line-height:1.25; margin:0 0 6px; }
 .card p { margin:0; color:var(--text); }
 a { color:var(--accent); }
 .ui { font-weight:700; }
-footer { margin-top:32px; color:var(--muted); font-size:.9rem; }
-footer p { margin:.3em 0; }
-nav.pages { margin-top:8px; }
-nav.pages a { margin-right:16px; }
+footer { margin-top:44px; text-align:center; color:var(--muted); font-size:13px; line-height:1.8; }
+footer p { margin:24px 0 0; }
+footer a { color:var(--muted); }
+footer .more { display:inline-block; font-size:14px; text-decoration:none; }
+footer a:hover { color:var(--accent); }
 [hidden] { display:none !important; }
 </style>
 </head>
 <body>
+<div class="topbar"><a class="home" data-hub href="https://daroselapps.com/">‹ Darosel.Apps</a><span class="lang" role="group" aria-label="Language" data-aria-sv="Språk" data-aria-fi="Kieli" data-aria-nb="Språk" data-aria-da="Sprog" data-aria-en="Language"><button type="button" data-lang="sv" lang="sv" aria-label="Svenska">SV</button><button type="button" data-lang="fi" lang="fi" aria-label="Suomi">FI</button><button type="button" data-lang="nb" lang="nb" aria-label="Norsk">NO</button><button type="button" data-lang="da" lang="da" aria-label="Dansk">DA</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></span></div>
 <main>
   <header class="top">
-    <span class="brand"><img src="logo.svg" alt="" width="48" height="48">KeyHarbor</span>
-    <nav class="lang" aria-label="Language" data-aria-sv="Språk" data-aria-fi="Kieli" data-aria-nb="Språk" data-aria-da="Sprog" data-aria-en="Language">
-      <button type="button" data-lang="sv" lang="sv" aria-label="Svenska">Svenska</button>
-      <button type="button" data-lang="fi" lang="fi" aria-label="Suomi">Suomi</button>
-      <button type="button" data-lang="nb" lang="nb" aria-label="Norsk">Norsk</button>
-      <button type="button" data-lang="da" lang="da" aria-label="Dansk">Dansk</button>
-      <button type="button" data-lang="en" lang="en" aria-label="English">English</button>
-    </nav>
+    <a class="brand" href="./"><img src="logo.svg" alt="" width="48" height="48">KeyHarbor</a>
   </header>
   <div lang="sv" data-l="sv" hidden>
   <h1>Hjälp med KeyHarbor</h1>
@@ -283,8 +285,8 @@ nav.pages a { margin-right:16px; }
     </section>
   </div>
   <footer>
-    <p>KeyHarbor · Darosel.Apps</p>
-    <nav class="pages"><a href="privacy"><span lang="sv" data-l="sv" hidden>Sekretesspolicy</span><span lang="fi" data-l="fi" hidden>Tietosuojakäytäntö</span><span lang="nb" data-l="nb" hidden>Personvernerklæring</span><span lang="da" data-l="da" hidden>Privatlivspolitik</span><span lang="en" data-l="en">Privacy Policy</span></a></nav>
+    <a class="more" data-hub href="https://daroselapps.com/"><span lang="sv" data-l="sv" hidden>Fler appar från Darosel.Apps ›</span><span lang="fi" data-l="fi" hidden>Lisää sovelluksia: Darosel.Apps ›</span><span lang="nb" data-l="nb" hidden>Flere apper fra Darosel.Apps ›</span><span lang="da" data-l="da" hidden>Flere apps fra Darosel.Apps ›</span><span lang="en" data-l="en">More apps from Darosel.Apps ›</span></a>
+    <p>© 2026 KeyHarbor · <a href="privacy"><span lang="sv" data-l="sv" hidden>Sekretesspolicy</span><span lang="fi" data-l="fi" hidden>Tietosuojakäytäntö</span><span lang="nb" data-l="nb" hidden>Personvernerklæring</span><span lang="da" data-l="da" hidden>Privatlivspolitik</span><span lang="en" data-l="en">Privacy Policy</span></a> · <a href="support"><span lang="sv" data-l="sv" hidden>Hjälp</span><span lang="fi" data-l="fi" hidden>Ohje</span><span lang="nb" data-l="nb" hidden>Hjelp</span><span lang="da" data-l="da" hidden>Hjælp</span><span lang="en" data-l="en">Help</span></a> · <a data-hub href="https://daroselapps.com/">Darosel.Apps</a><br><a href="mailto:darosel.apps@gmail.com">darosel.apps@gmail.com</a></p>
   </footer>
 </main>
 <script src="assets/lang.js"></script>
