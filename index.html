@@ -4,11 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>KeyHarbor</title>
+<title>KeyHarbor – A safe harbor for your passwords</title>
 <meta name="description" content="KeyHarbor keeps your passwords, cards, notes and receipts encrypted on your iPhone. Nothing is sent anywhere. Pay once, no subscription.">
+<meta name="x-title-sv" content="KeyHarbor – En trygg hamn för dina lösenord">
+<meta name="x-title-fi" content="KeyHarbor – Turvallinen satama salasanoillesi">
+<meta name="x-title-nb" content="KeyHarbor – En trygg havn for passordene dine">
+<meta name="x-title-da" content="KeyHarbor – En tryg havn til dine adgangskoder">
+<meta name="x-title-en" content="KeyHarbor – A safe harbor for your passwords">
+<meta name="x-desc-sv" content="KeyHarbor förvarar dina lösenord, kort, anteckningar och kvitton krypterat i din iPhone. Inget skickas någonstans. Betala en gång, ingen prenumeration.">
+<meta name="x-desc-fi" content="KeyHarbor säilyttää salasanasi, korttisi, muistiinpanosi ja kuittisi salattuina iPhonessasi. Mitään ei lähetetä minnekään. Maksa kerran, ei tilausta.">
+<meta name="x-desc-nb" content="KeyHarbor oppbevarer passordene, kortene, notatene og kvitteringene dine kryptert på iPhonen din. Ingenting sendes noe sted. Betal én gang, ingen abonnement.">
+<meta name="x-desc-da" content="KeyHarbor opbevarer dine adgangskoder, kort, noter og kvitteringer krypteret på din iPhone. Intet sendes nogen steder hen. Betal én gang, intet abonnement.">
+<meta name="x-desc-en" content="KeyHarbor keeps your passwords, cards, notes and receipts encrypted on your iPhone. Nothing is sent anywhere. Pay once, no subscription.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="sv" href="https://darosel.github.io/keyharbor/sv/">
-<link rel="alternate" hreflang="en" href="https://darosel.github.io/keyharbor/">
+<link rel="alternate" hreflang="sv" href="https://darosel.github.io/keyharbor/?lang=sv">
+<link rel="alternate" hreflang="fi" href="https://darosel.github.io/keyharbor/?lang=fi">
+<link rel="alternate" hreflang="nb" href="https://darosel.github.io/keyharbor/?lang=nb">
+<link rel="alternate" hreflang="da" href="https://darosel.github.io/keyharbor/?lang=da">
+<link rel="alternate" hreflang="en" href="https://darosel.github.io/keyharbor/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://darosel.github.io/keyharbor/">
 <style>
 :root { --bg:#0B1626; --surface:#15233A; --text:#EEF3F8; --muted:#9FB0C5; --accent:#6FA8EB; --gold:#E2B85C; --line:#22344F; color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -18,9 +32,9 @@ main { max-width:760px; margin:0 auto; padding:32px 16px 64px; }
 .top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:40px; }
 .brand { display:flex; align-items:center; gap:12px; color:var(--text); text-decoration:none; font-weight:700; font-size:1.25rem; }
 .brand img { width:48px; height:48px; border-radius:11px; display:block; }
-.lang { display:flex; gap:6px; }
-.lang a { color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:600; padding:6px 14px; border-radius:999px; border:1px solid var(--line); }
-.lang a[aria-current="page"] { color:var(--bg); background:var(--accent); border-color:var(--accent); }
+.lang { display:flex; flex-wrap:wrap; gap:6px; }
+.lang button { background:none; color:var(--muted); cursor:pointer; font:inherit; font-size:.9rem; font-weight:600; padding:6px 14px; border-radius:999px; border:1px solid var(--line); }
+.lang button[aria-pressed="true"] { color:var(--bg); background:var(--accent); border-color:var(--accent); }
 .hero { text-align:center; margin:0 0 44px; }
 .hero img { width:120px; height:120px; border-radius:27px; display:block; margin:0 auto 20px; box-shadow:0 12px 40px rgba(33,69,125,.55); }
 h1 { font-size:clamp(1.9rem, 6vw, 2.6rem); line-height:1.15; margin:0 0 12px; letter-spacing:-.01em; }
@@ -58,103 +72,108 @@ nav.pages a { margin-right:16px; }
   .preview video { max-width:270px; border-radius:36px; }
 }
 .more-apps a { display:inline-block; font-weight:600; text-decoration:none; padding:10px 20px; border-radius:999px; border:1px solid var(--line); }
+[hidden] { display:none !important; }
 </style>
 </head>
 <body>
 <main>
   <header class="top">
     <span class="brand"><img src="logo.svg" alt="" width="48" height="48">KeyHarbor</span>
-    <nav class="lang" aria-label="Language">
-      <a href="sv/" hreflang="sv" lang="sv">Svenska</a>
-      <a href="./" hreflang="en" lang="en" aria-current="page">English</a>
+    <nav class="lang" aria-label="Language" data-aria-sv="Språk" data-aria-fi="Kieli" data-aria-nb="Språk" data-aria-da="Sprog" data-aria-en="Language">
+      <button type="button" data-lang="sv" lang="sv" aria-label="Svenska">Svenska</button>
+      <button type="button" data-lang="fi" lang="fi" aria-label="Suomi">Suomi</button>
+      <button type="button" data-lang="nb" lang="nb" aria-label="Norsk">Norsk</button>
+      <button type="button" data-lang="da" lang="da" aria-label="Dansk">Dansk</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English">English</button>
     </nav>
   </header>
 
   <section class="hero">
-    <img src="logo.svg" alt="KeyHarbor app icon" width="120" height="120">
-    <h1>A safe harbor for your passwords</h1>
-    <p class="lead">KeyHarbor keeps your logins, cards, notes and receipts encrypted on your iPhone. No account, no cloud, no subscription.</p>
-    <a class="store-badge" href="https://apps.apple.com/app/id6826891740" aria-label="Download KeyHarbor on the App Store"><img src="download-on-the-app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
+    <img src="logo.svg" alt="KeyHarbor app icon" data-alt-sv="KeyHarbors appikon" data-alt-fi="KeyHarborin kuvake" data-alt-nb="KeyHarbors appikon" data-alt-da="KeyHarbors appikon" data-alt-en="KeyHarbor app icon" width="120" height="120">
+    <h1><span lang="sv" data-l="sv" hidden>En trygg hamn för dina lösenord</span><span lang="fi" data-l="fi" hidden>Turvallinen satama salasanoillesi</span><span lang="nb" data-l="nb" hidden>En trygg havn for passordene dine</span><span lang="da" data-l="da" hidden>En tryg havn til dine adgangskoder</span><span lang="en" data-l="en">A safe harbor for your passwords</span></h1>
+    <p class="lead"><span lang="sv" data-l="sv" hidden>KeyHarbor förvarar dina inloggningar, kort, anteckningar och kvitton krypterat i din iPhone. Inget konto, inget moln, ingen prenumeration.</span><span lang="fi" data-l="fi" hidden>KeyHarbor säilyttää kirjautumistietosi, korttisi, muistiinpanosi ja kuittisi salattuina iPhonessasi. Ei tiliä, ei pilveä, ei tilausta.</span><span lang="nb" data-l="nb" hidden>KeyHarbor oppbevarer påloggingene, kortene, notatene og kvitteringene dine kryptert på iPhonen din. Ingen konto, ingen sky, ingen abonnement.</span><span lang="da" data-l="da" hidden>KeyHarbor opbevarer dine logins, kort, noter og kvitteringer krypteret på din iPhone. Ingen konto, ingen sky, intet abonnement.</span><span lang="en" data-l="en">KeyHarbor keeps your logins, cards, notes and receipts encrypted on your iPhone. No account, no cloud, no subscription.</span></p>
+    <a class="store-badge" href="https://apps.apple.com/app/id6826891740" aria-label="Download KeyHarbor on the App Store" data-aria-sv="Hämta KeyHarbor i App Store" data-aria-fi="Lataa KeyHarbor App Storesta" data-aria-nb="Last ned KeyHarbor fra App Store" data-aria-da="Hent KeyHarbor i App Store" data-aria-en="Download KeyHarbor on the App Store"><img class="storebadge" data-dir="assets/badges/" src="assets/badges/app-store-en.svg" alt="Download on the App Store" data-alt-sv="Hämta i App Store" data-alt-fi="Lataa App Storesta" data-alt-nb="Last ned fra App Store" data-alt-da="Hent i App Store" data-alt-en="Download on the App Store" width="162" height="54"></a>
   </section>
 
   <div class="preview">
-    <video src="assets/preview.mp4" poster="assets/screens/en/01-wheel.jpg" width="886" height="1920" autoplay muted loop playsinline preload="auto" aria-label="KeyHarbor preview video"></video>
+    <video src="assets/preview.mp4" poster="assets/screens/en/01-wheel.jpg" data-shot-sv="assets/screens/sv/01-ratten.jpg" data-shot-en="assets/screens/en/01-wheel.jpg" width="886" height="1920" autoplay muted loop playsinline preload="auto" aria-label="KeyHarbor preview video" data-aria-sv="Förhandsvideo av KeyHarbor" data-aria-fi="KeyHarborin esittelyvideo" data-aria-nb="Forhåndsvideo av KeyHarbor" data-aria-da="Præsentationsvideo for KeyHarbor" data-aria-en="KeyHarbor preview video"></video>
   </div>
 
   <section class="feature">
-    <div class="shot"><img src="assets/screens/en/01-wheel.jpg" alt="The ship wheel with 26 favorites as colored letters around the helm" width="645" height="1398" loading="lazy" decoding="async"></div>
-    <div class="body"><h2>The ship wheel</h2><p>Up to 26 favorites, one tap away. Place each one exactly where you want it, and leave gaps if you like.</p></div>
+    <div class="shot"><img src="assets/screens/en/01-wheel.jpg" data-shot-sv="assets/screens/sv/01-ratten.jpg" data-shot-en="assets/screens/en/01-wheel.jpg" alt="The ship wheel with 26 favorites as colored letters around the helm" data-alt-sv="Skeppsratten med 26 favoriter som färgade bokstäver runt ratten" data-alt-fi="Ruori, jonka ympärillä on 26 suosikkia värillisinä kirjaimina" data-alt-nb="Skipsrattet med 26 favoritter som fargede bokstaver rundt rattet" data-alt-da="Skibsrattet med 26 favoritter som farvede bogstaver rundt om rattet" data-alt-en="The ship wheel with 26 favorites as colored letters around the helm" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2><span lang="sv" data-l="sv" hidden>Skeppsratten</span><span lang="fi" data-l="fi" hidden>Ruori</span><span lang="nb" data-l="nb" hidden>Skipsrattet</span><span lang="da" data-l="da" hidden>Skibsrattet</span><span lang="en" data-l="en">The ship wheel</span></h2><p><span lang="sv" data-l="sv" hidden>Upp till 26 favoriter, ett tryck bort. Placera varje favorit precis där du vill ha den och lämna gärna luckor.</span><span lang="fi" data-l="fi" hidden>Jopa 26 suosikkia yhden napautuksen päässä. Sijoita jokainen juuri sinne, minne haluat, ja jätä halutessasi välejä.</span><span lang="nb" data-l="nb" hidden>Opptil 26 favoritter, ett trykk unna. Plasser hver av dem akkurat der du vil ha den, og la det gjerne være tomme plasser.</span><span lang="da" data-l="da" hidden>Op til 26 favoritter, kun et tryk væk. Placer hver favorit præcis, hvor du vil have den, og lad gerne pladser stå tomme.</span><span lang="en" data-l="en">Up to 26 favorites, one tap away. Place each one exactly where you want it, and leave gaps if you like.</span></p></div>
   </section>
   <section class="feature flip">
-    <div class="shot"><img src="assets/screens/en/02-receipt.jpg" alt="A receipt for a TV with a photo of the receipt, warranty and right-to-claim dates" width="645" height="1398" loading="lazy" decoding="async"></div>
-    <div class="body"><h2>Receipts</h2><p>Save the receipt with a photo and zoom in on every digit. See how long the warranty and the right to claim last.</p></div>
+    <div class="shot"><img src="assets/screens/en/02-receipt.jpg" data-shot-sv="assets/screens/sv/02-kvitto.jpg" data-shot-en="assets/screens/en/02-receipt.jpg" alt="A receipt for a TV with a photo of the receipt, warranty and right-to-claim dates" data-alt-sv="Ett kvitto för en tv med foto av kvittot, garanti och reklamationsrätt" data-alt-fi="Television kuitti: kuva kuitista, takuu ja reklamaatio-oikeus" data-alt-nb="En kvittering for en TV med bilde av kvitteringen, garanti og reklamasjonsrett" data-alt-da="En kvittering for et tv med foto af kvitteringen, garanti og reklamationsret" data-alt-en="A receipt for a TV with a photo of the receipt, warranty and right-to-claim dates" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2><span lang="sv" data-l="sv" hidden>Kvitton</span><span lang="fi" data-l="fi" hidden>Kuitit</span><span lang="nb" data-l="nb" hidden>Kvitteringer</span><span lang="da" data-l="da" hidden>Kvitteringer</span><span lang="en" data-l="en">Receipts</span></h2><p><span lang="sv" data-l="sv" hidden>Spara kvittot med foto och zooma in på varje siffra. Se hur länge garantin och reklamationsrätten gäller.</span><span lang="fi" data-l="fi" hidden>Tallenna kuitti kuvan kanssa ja zoomaa jokaiseen numeroon. Näet, kuinka kauan takuu ja reklamaatio-oikeus ovat voimassa.</span><span lang="nb" data-l="nb" hidden>Lagre kvitteringen med bilde og zoom inn på hvert siffer. Se hvor lenge garantien og reklamasjonsretten gjelder.</span><span lang="da" data-l="da" hidden>Gem kvitteringen med foto, og zoom ind på hvert ciffer. Se, hvor længe garantien og reklamationsretten gælder.</span><span lang="en" data-l="en">Save the receipt with a photo and zoom in on every digit. See how long the warranty and the right to claim last.</span></p></div>
   </section>
   <section class="feature">
-    <div class="shot"><img src="assets/screens/en/03-lock.jpg" alt="The lock screen with Face ID and a keypad for the PIN code" width="645" height="1398" loading="lazy" decoding="async"></div>
-    <div class="body"><h2>Face ID, Touch ID and PIN</h2><p>Unlock with Face ID, Touch ID or your PIN. The app locks itself and hides its contents in the app switcher.</p></div>
+    <div class="shot"><img src="assets/screens/en/03-lock.jpg" data-shot-sv="assets/screens/sv/03-las.jpg" data-shot-en="assets/screens/en/03-lock.jpg" alt="The lock screen with Face ID and a keypad for the PIN code" data-alt-sv="Låsskärmen med Face ID och knappsats för PIN-koden" data-alt-fi="Lukitusnäkymä, jossa on Face ID ja näppäimistö PIN-koodille" data-alt-nb="Låseskjermen med Face ID og tastatur for PIN-koden" data-alt-da="Låseskærmen med Face ID og tastatur til pinkoden" data-alt-en="The lock screen with Face ID and a keypad for the PIN code" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2><span lang="sv" data-l="sv" hidden>Face ID, Touch ID och PIN-kod</span><span lang="fi" data-l="fi" hidden>Face ID, Touch ID ja PIN-koodi</span><span lang="nb" data-l="nb" hidden>Face ID, Touch ID og PIN-kode</span><span lang="da" data-l="da" hidden>Face ID, Touch ID og pinkode</span><span lang="en" data-l="en">Face ID, Touch ID and PIN</span></h2><p><span lang="sv" data-l="sv" hidden>Lås upp med Face ID, Touch ID eller din PIN-kod. Appen låser sig själv och döljer innehållet i appväxlaren.</span><span lang="fi" data-l="fi" hidden>Avaa Face ID:llä, Touch ID:llä tai PIN-koodilla. Sovellus lukittuu itsestään ja piilottaa sisältönsä appien vaihtajassa.</span><span lang="nb" data-l="nb" hidden>Lås opp med Face ID, Touch ID eller PIN-koden. Appen låser seg selv og skjuler innholdet i appveksleren.</span><span lang="da" data-l="da" hidden>Lås op med Face ID, Touch ID eller din pinkode. Appen låser sig selv og skjuler indholdet i appskifteren.</span><span lang="en" data-l="en">Unlock with Face ID, Touch ID or your PIN. The app locks itself and hides its contents in the app switcher.</span></p></div>
   </section>
   <section class="feature flip">
-    <div class="shot"><img src="assets/screens/en/04-list.jpg" alt="The list of logins, with a small wheel next to each favorite" width="645" height="1398" loading="lazy" decoding="async"></div>
-    <div class="body"><h2>The list</h2><p>Everything in one place. A small wheel shows which ones are favorites.</p></div>
+    <div class="shot"><img src="assets/screens/en/04-list.jpg" data-shot-sv="assets/screens/sv/04-lista.jpg" data-shot-en="assets/screens/en/04-list.jpg" alt="The list of logins, with a small wheel next to each favorite" data-alt-sv="Listan med inloggningar, med en liten ratt vid varje favorit" data-alt-fi="Kirjautumistietojen luettelo, jossa jokaisen suosikin vieressä on pieni ruori" data-alt-nb="Listen over pålogginger, med et lite ratt ved hver favoritt" data-alt-da="Listen over logins med et lille rat ved hver favorit" data-alt-en="The list of logins, with a small wheel next to each favorite" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2><span lang="sv" data-l="sv" hidden>Listan</span><span lang="fi" data-l="fi" hidden>Luettelo</span><span lang="nb" data-l="nb" hidden>Listen</span><span lang="da" data-l="da" hidden>Listen</span><span lang="en" data-l="en">The list</span></h2><p><span lang="sv" data-l="sv" hidden>Allt på ett ställe. En liten ratt visar vilka som är favoriter.</span><span lang="fi" data-l="fi" hidden>Kaikki yhdessä paikassa. Pieni ruori näyttää, mitkä ovat suosikkeja.</span><span lang="nb" data-l="nb" hidden>Alt på ett sted. Et lite ratt viser hvilke som er favoritter.</span><span lang="da" data-l="da" hidden>Alt samlet ét sted. Et lille rat viser, hvilke der er favoritter.</span><span lang="en" data-l="en">Everything in one place. A small wheel shows which ones are favorites.</span></p></div>
   </section>
   <section class="feature">
-    <div class="shot"><img src="assets/screens/en/08-delete-several.jpg" alt="The list with four logins selected and the Color, Favorite and Delete buttons" width="645" height="1398" loading="lazy" decoding="async"></div>
-    <div class="body"><h2>Select several</h2><p>Select several at once to change their color, add or remove favorites, or delete them.</p></div>
+    <div class="shot"><img src="assets/screens/en/08-delete-several.jpg" data-shot-sv="assets/screens/sv/08-ta-bort-flera.jpg" data-shot-en="assets/screens/en/08-delete-several.jpg" alt="The list with four logins selected and the Color, Favorite and Delete buttons" data-alt-sv="Listan med fyra valda inloggningar och knapparna Färg, Favorit och Radera" data-alt-fi="Luettelo, jossa on valittuna neljä kirjautumistietoa, sekä väri-, suosikki- ja poistopainikkeet" data-alt-nb="Listen med fire valgte pålogginger og knappene for farge, favoritt og sletting" data-alt-da="Listen med fire valgte logins og knapperne til farve, favorit og sletning" data-alt-en="The list with four logins selected and the Color, Favorite and Delete buttons" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2><span lang="sv" data-l="sv" hidden>Välj flera</span><span lang="fi" data-l="fi" hidden>Valitse useita</span><span lang="nb" data-l="nb" hidden>Velg flere</span><span lang="da" data-l="da" hidden>Vælg flere</span><span lang="en" data-l="en">Select several</span></h2><p><span lang="sv" data-l="sv" hidden>Välj flera på en gång för att byta färg, lägga till eller ta bort favoriter eller radera.</span><span lang="fi" data-l="fi" hidden>Valitse useita kerralla, kun haluat vaihtaa väriä, lisätä tai poistaa suosikkeja tai poistaa ne kokonaan.</span><span lang="nb" data-l="nb" hidden>Velg flere på én gang for å bytte farge, legge til eller fjerne favoritter, eller slette dem.</span><span lang="da" data-l="da" hidden>Vælg flere på én gang for at skifte farve, tilføje eller fjerne favoritter eller slette dem.</span><span lang="en" data-l="en">Select several at once to change their color, add or remove favorites, or delete them.</span></p></div>
   </section>
   <section class="feature flip">
-    <div class="shot"><img src="assets/screens/en/05-colors.jpg" alt="Colors: the favorites with the chosen color light up in the wheel" width="645" height="1398" loading="lazy" decoding="async"></div>
-    <div class="body"><h2>Colors</h2><p>Give them colors so you find the right one at a glance. Pick a color and its favorites light up in the wheel.</p></div>
+    <div class="shot"><img src="assets/screens/en/05-colors.jpg" data-shot-sv="assets/screens/sv/05-farger.jpg" data-shot-en="assets/screens/en/05-colors.jpg" alt="Colors: the favorites with the chosen color light up in the wheel" data-alt-sv="Färger: favoriterna med den valda färgen lyser i ratten" data-alt-fi="Värit: valitun väriset suosikit hehkuvat ruorissa" data-alt-nb="Farger: favorittene med den valgte fargen lyser i rattet" data-alt-da="Farver: favoritterne med den valgte farve lyser i rattet" data-alt-en="Colors: the favorites with the chosen color light up in the wheel" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2><span lang="sv" data-l="sv" hidden>Färger</span><span lang="fi" data-l="fi" hidden>Värit</span><span lang="nb" data-l="nb" hidden>Farger</span><span lang="da" data-l="da" hidden>Farver</span><span lang="en" data-l="en">Colors</span></h2><p><span lang="sv" data-l="sv" hidden>Ge dem färger så hittar du rätt med en blick. Välj en färg så lyser dess favoriter i ratten.</span><span lang="fi" data-l="fi" hidden>Anna niille värit, niin löydät oikean yhdellä vilkaisulla. Valitse väri, ja sen suosikit hehkuvat ruorissa.</span><span lang="nb" data-l="nb" hidden>Gi dem farger, så finner du riktig med et blikk. Velg en farge, så lyser favorittene i den fargen i rattet.</span><span lang="da" data-l="da" hidden>Giv dem farver, så finder du den rigtige med et blik. Vælg en farve, så lyser dens favoritter i rattet.</span><span lang="en" data-l="en">Give them colors so you find the right one at a glance. Pick a color and its favorites light up in the wheel.</span></p></div>
   </section>
   <section class="feature">
-    <div class="shot"><img src="assets/screens/en/06-card.jpg" alt="A payment card with the number hidden and a button to show the card details" width="645" height="1398" loading="lazy" decoding="async"></div>
-    <div class="body"><h2>Cards</h2><p>Card number and CVC are shown only after Face ID, Touch ID or your PIN.</p></div>
+    <div class="shot"><img src="assets/screens/en/06-card.jpg" data-shot-sv="assets/screens/sv/06-kort.jpg" data-shot-en="assets/screens/en/06-card.jpg" alt="A payment card with the number hidden and a button to show the card details" data-alt-sv="Ett betalkort med dolt nummer och en knapp för att visa kortuppgifterna" data-alt-fi="Maksukortti, jonka numero on piilotettu, ja painike korttitietojen näyttämiseen" data-alt-nb="Et betalingskort med skjult nummer og en knapp for å vise kortopplysningene" data-alt-da="Et betalingskort med skjult nummer og en knap til at vise kortoplysningerne" data-alt-en="A payment card with the number hidden and a button to show the card details" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2><span lang="sv" data-l="sv" hidden>Kort</span><span lang="fi" data-l="fi" hidden>Kortit</span><span lang="nb" data-l="nb" hidden>Kort</span><span lang="da" data-l="da" hidden>Kort</span><span lang="en" data-l="en">Cards</span></h2><p><span lang="sv" data-l="sv" hidden>Kortnummer och CVC visas först efter Face ID, Touch ID eller din PIN-kod.</span><span lang="fi" data-l="fi" hidden>Kortin numero ja CVC näytetään vasta Face ID:n, Touch ID:n tai PIN-koodin jälkeen.</span><span lang="nb" data-l="nb" hidden>Kortnummer og CVC vises først etter Face ID, Touch ID eller PIN-koden.</span><span lang="da" data-l="da" hidden>Kortnummer og CVC vises først efter Face ID, Touch ID eller din pinkode.</span><span lang="en" data-l="en">Card number and CVC are shown only after Face ID, Touch ID or your PIN.</span></p></div>
   </section>
   <section class="feature flip">
-    <div class="shot"><img src="assets/screens/en/07-security-check.jpg" alt="The security check: all passwords are strong and unique, 100 out of 100" width="645" height="1398" loading="lazy" decoding="async"></div>
-    <div class="body"><h2>Security check</h2><p>Find weak, reused and old passwords. The check runs only on your device.</p></div>
+    <div class="shot"><img src="assets/screens/en/07-security-check.jpg" data-shot-sv="assets/screens/sv/07-sakerhetskoll.jpg" data-shot-en="assets/screens/en/07-security-check.jpg" alt="The security check: all passwords are strong and unique, 100 out of 100" data-alt-sv="Säkerhetskollen: alla lösenord är starka och unika, 100 av 100" data-alt-fi="Turvatarkistus: kaikki salasanat ovat vahvoja ja ainutkertaisia, 100/100" data-alt-nb="Sikkerhetssjekken: alle passord er sterke og unike, 100 av 100" data-alt-da="Sikkerhedstjekket: alle adgangskoder er stærke og unikke, 100 af 100" data-alt-en="The security check: all passwords are strong and unique, 100 out of 100" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2><span lang="sv" data-l="sv" hidden>Säkerhetskoll</span><span lang="fi" data-l="fi" hidden>Turvatarkistus</span><span lang="nb" data-l="nb" hidden>Sikkerhetssjekk</span><span lang="da" data-l="da" hidden>Sikkerhedstjek</span><span lang="en" data-l="en">Security check</span></h2><p><span lang="sv" data-l="sv" hidden>Hitta svaga, återanvända och gamla lösenord. Kollen görs bara i din enhet.</span><span lang="fi" data-l="fi" hidden>Löydä heikot, uudelleenkäytetyt ja vanhat salasanat. Tarkistus tehdään vain laitteellasi.</span><span lang="nb" data-l="nb" hidden>Finn svake, gjenbrukte og gamle passord. Sjekken kjøres bare på enheten din.</span><span lang="da" data-l="da" hidden>Find svage, genbrugte og gamle adgangskoder. Tjekket sker kun på din enhed.</span><span lang="en" data-l="en">Find weak, reused and old passwords. The check runs only on your device.</span></p></div>
   </section>
 
   <div class="grid text">
     <section class="card">
-      <h2>Stays on your iPhone</h2>
-      <p>Everything is encrypted and stored only on your phone. KeyHarbor collects no data and sends nothing anywhere.</p>
+      <h2><span lang="sv" data-l="sv" hidden>Stannar i din iPhone</span><span lang="fi" data-l="fi" hidden>Pysyy iPhonessasi</span><span lang="nb" data-l="nb" hidden>Blir på iPhonen din</span><span lang="da" data-l="da" hidden>Bliver på din iPhone</span><span lang="en" data-l="en">Stays on your iPhone</span></h2>
+      <p><span lang="sv" data-l="sv" hidden>Allt är krypterat och sparas bara i telefonen. KeyHarbor samlar inte in några uppgifter och skickar ingenting någonstans.</span><span lang="fi" data-l="fi" hidden>Kaikki salataan ja tallennetaan vain puhelimeesi. KeyHarbor ei kerää tietoja eikä lähetä mitään minnekään.</span><span lang="nb" data-l="nb" hidden>Alt er kryptert og lagres bare på telefonen din. KeyHarbor samler ikke inn data og sender ingenting noe sted.</span><span lang="da" data-l="da" hidden>Alt er krypteret og gemmes kun på din telefon. KeyHarbor indsamler ingen data og sender ikke noget nogen steder hen.</span><span lang="en" data-l="en">Everything is encrypted and stored only on your phone. KeyHarbor collects no data and sends nothing anywhere.</span></p>
     </section>
     <section class="card">
-      <h2>More than passwords</h2>
-      <p>Logins, cards, notes and receipts with warranty tracking, all in one place.</p>
+      <h2><span lang="sv" data-l="sv" hidden>Mer än lösenord</span><span lang="fi" data-l="fi" hidden>Enemmän kuin salasanat</span><span lang="nb" data-l="nb" hidden>Mer enn passord</span><span lang="da" data-l="da" hidden>Mere end adgangskoder</span><span lang="en" data-l="en">More than passwords</span></h2>
+      <p><span lang="sv" data-l="sv" hidden>Inloggningar, kort, anteckningar och kvitton med garantikoll, allt på ett ställe.</span><span lang="fi" data-l="fi" hidden>Kirjautumistiedot, kortit, muistiinpanot ja kuitit takuuseurannalla, kaikki yhdessä paikassa.</span><span lang="nb" data-l="nb" hidden>Pålogginger, kort, notater og kvitteringer med garantisporing, alt på ett sted.</span><span lang="da" data-l="da" hidden>Logins, kort, noter og kvitteringer med garantioverblik, alt samlet ét sted.</span><span lang="en" data-l="en">Logins, cards, notes and receipts with warranty tracking, all in one place.</span></p>
     </section>
     <section class="card">
-      <h2>Strong passwords</h2>
-      <p>Create a strong password with one tap when you add or change a login.</p>
+      <h2><span lang="sv" data-l="sv" hidden>Starka lösenord</span><span lang="fi" data-l="fi" hidden>Vahvat salasanat</span><span lang="nb" data-l="nb" hidden>Sterke passord</span><span lang="da" data-l="da" hidden>Stærke adgangskoder</span><span lang="en" data-l="en">Strong passwords</span></h2>
+      <p><span lang="sv" data-l="sv" hidden>Skapa ett starkt lösenord med ett tryck när du lägger till eller ändrar en inloggning.</span><span lang="fi" data-l="fi" hidden>Luo vahva salasana yhdellä napautuksella, kun lisäät tai muutat kirjautumistietoa.</span><span lang="nb" data-l="nb" hidden>Lag et sterkt passord med ett trykk når du legger til eller endrer en pålogging.</span><span lang="da" data-l="da" hidden>Opret en stærk adgangskode med ét tryk, når du tilføjer eller ændrer et login.</span><span lang="en" data-l="en">Create a strong password with one tap when you add or change a login.</span></p>
     </section>
     <section class="card">
-      <h2>Your own backup</h2>
-      <p>Export an encrypted backup file protected by a password you choose. Use it to move to a new phone.</p>
+      <h2><span lang="sv" data-l="sv" hidden>Din egen backup</span><span lang="fi" data-l="fi" hidden>Oma varmuuskopiosi</span><span lang="nb" data-l="nb" hidden>Din egen sikkerhetskopi</span><span lang="da" data-l="da" hidden>Din egen sikkerhedskopi</span><span lang="en" data-l="en">Your own backup</span></h2>
+      <p><span lang="sv" data-l="sv" hidden>Exportera en krypterad backupfil som skyddas av ett lösenord du väljer. Med den flyttar du till en ny telefon.</span><span lang="fi" data-l="fi" hidden>Vie salattu varmuuskopiotiedosto, jonka suojaat valitsemallasi salasanalla. Sen avulla siirryt uuteen puhelimeen.</span><span lang="nb" data-l="nb" hidden>Eksporter en kryptert sikkerhetskopi beskyttet av et passord du velger selv. Bruk den når du bytter til ny telefon.</span><span lang="da" data-l="da" hidden>Eksportér en krypteret sikkerhedskopi, der er beskyttet af en adgangskode, du selv vælger. Brug den, når du skifter til en ny telefon.</span><span lang="en" data-l="en">Export an encrypted backup file protected by a password you choose. Use it to move to a new phone.</span></p>
     </section>
     <section class="card">
-      <h2>Notes</h2>
-      <p>Wi‑Fi with a QR code for guests, codes, documents with a countdown to the expiry date, and photos on your notes.</p>
+      <h2><span lang="sv" data-l="sv" hidden>Anteckningar</span><span lang="fi" data-l="fi" hidden>Muistiinpanot</span><span lang="nb" data-l="nb" hidden>Notater</span><span lang="da" data-l="da" hidden>Noter</span><span lang="en" data-l="en">Notes</span></h2>
+      <p><span lang="sv" data-l="sv" hidden>Wi‑Fi med QR-kod för gäster, koder, dokument med nedräkning till giltighetsdatum och foto på anteckningar.</span><span lang="fi" data-l="fi" hidden>Wi‑Fi ja QR-koodi vieraille, koodit, asiakirjat ja jäljellä oleva voimassaoloaika sekä kuvat muistiinpanoissa.</span><span lang="nb" data-l="nb" hidden>Wi‑Fi med QR-kode til gjester, koder, dokumenter med nedtelling til utløpsdatoen og bilder på notatene.</span><span lang="da" data-l="da" hidden>Wi‑Fi med QR-kode til gæster, koder, dokumenter med nedtælling til udløbsdatoen og fotos på dine noter.</span><span lang="en" data-l="en">Wi‑Fi with a QR code for guests, codes, documents with a countdown to the expiry date, and photos on your notes.</span></p>
     </section>
   </div>
 
   <section class="feature">
-    <div class="shot"><img src="assets/screens/en/09-languages.jpg" alt="The language list in the app with ten languages" width="645" height="1398" loading="lazy" decoding="async"></div>
-    <div class="body"><h2>10 languages</h2><p>English, Swedish, Danish, Norwegian, Finnish, German, French, Spanish, Portuguese and Italian.</p></div>
+    <div class="shot"><img src="assets/screens/en/09-languages.jpg" data-shot-sv="assets/screens/sv/09-sprak.jpg" data-shot-en="assets/screens/en/09-languages.jpg" alt="The language list in the app with ten languages" data-alt-sv="Språklistan i appen med tio språk" data-alt-fi="Sovelluksen kieliluettelo, jossa on kymmenen kieltä" data-alt-nb="Språklisten i appen med ti språk" data-alt-da="Sproglisten i appen med ti sprog" data-alt-en="The language list in the app with ten languages" width="645" height="1398" loading="lazy" decoding="async"></div>
+    <div class="body"><h2><span lang="sv" data-l="sv" hidden>10 språk</span><span lang="fi" data-l="fi" hidden>10 kieltä</span><span lang="nb" data-l="nb" hidden>10 språk</span><span lang="da" data-l="da" hidden>10 sprog</span><span lang="en" data-l="en">10 languages</span></h2><p><span lang="sv" data-l="sv" hidden>Svenska, engelska, danska, norska, finska, tyska, franska, spanska, portugisiska och italienska.</span><span lang="fi" data-l="fi" hidden>Suomi, ruotsi, norja, tanska, englanti, saksa, ranska, espanja, portugali ja italia.</span><span lang="nb" data-l="nb" hidden>Norsk, svensk, dansk, finsk, engelsk, tysk, fransk, spansk, portugisisk og italiensk.</span><span lang="da" data-l="da" hidden>Dansk, svensk, norsk, finsk, engelsk, tysk, fransk, spansk, portugisisk og italiensk.</span><span lang="en" data-l="en">English, Swedish, Danish, Norwegian, Finnish, German, French, Spanish, Portuguese and Italian.</span></p></div>
   </section>
 
   <section class="price">
-    <h2 class="section">Pay once</h2>
-    <p><strong>7 days free, then a one-time purchase (79 SEK in Sweden, local price elsewhere). No subscription.</strong></p>
-    <p>Everything is open during the trial. No card needed. The purchase unlocks KeyHarbor forever.</p>
-    <p>If you don’t buy, your data stays safe: you can still view, copy, search, export and import it.</p>
+    <h2 class="section"><span lang="sv" data-l="sv" hidden>Betala en gång</span><span lang="fi" data-l="fi" hidden>Maksa kerran</span><span lang="nb" data-l="nb" hidden>Betal én gang</span><span lang="da" data-l="da" hidden>Betal én gang</span><span lang="en" data-l="en">Pay once</span></h2>
+    <p><strong><span lang="sv" data-l="sv" hidden>7 dagar gratis, sedan ett engångsköp på 79 kr. Ingen prenumeration.</span><span lang="fi" data-l="fi" hidden>7 päivää ilmaiseksi, sitten kertaosto. Ei tilausta.</span><span lang="nb" data-l="nb" hidden>7 dager gratis, deretter et engangskjøp. Ingen abonnement.</span><span lang="da" data-l="da" hidden>7 dage gratis, derefter et engangskøb. Intet abonnement.</span><span lang="en" data-l="en">7 days free, then a one-time purchase. No subscription.</span></strong></p>
+    <p><span lang="sv" data-l="sv" hidden>Allt är öppet under provperioden. Inget kort behövs. Köpet låser upp KeyHarbor för alltid.</span><span lang="fi" data-l="fi" hidden>Kaikki on avoinna kokeilujakson ajan. Korttia ei tarvita. Osto avaa KeyHarborin pysyvästi.</span><span lang="nb" data-l="nb" hidden>Alt er åpent i prøveperioden. Du trenger ikke kort. Kjøpet låser opp KeyHarbor for alltid.</span><span lang="da" data-l="da" hidden>Alt er åbent i prøveperioden. Du behøver ikke et kort. Købet låser KeyHarbor op for altid.</span><span lang="en" data-l="en">Everything is open during the trial. No card needed. The purchase unlocks KeyHarbor forever.</span></p>
+    <p><span lang="sv" data-l="sv" hidden>Köper du inte finns dina uppgifter kvar och är säkra: du kan fortfarande se, kopiera, söka, exportera och importera dem.</span><span lang="fi" data-l="fi" hidden>Jos et osta, tietosi ovat edelleen turvassa: voit yhä katsoa, kopioida, hakea, viedä ja tuoda niitä.</span><span lang="nb" data-l="nb" hidden>Kjøper du ikke, er opplysningene dine fortsatt trygge: Du kan fremdeles se, kopiere, søke i, eksportere og importere dem.</span><span lang="da" data-l="da" hidden>Køber du ikke, er dine oplysninger stadig i sikkerhed: Du kan fortsat se, kopiere, søge i, eksportere og importere dem.</span><span lang="en" data-l="en">If you don’t buy, your data stays safe: you can still view, copy, search, export and import it.</span></p>
   </section>
 
-  <p class="more-apps"><a href="https://darosel.github.io/darosel-apps/">More apps from Darosel.Apps</a></p>
+  <p class="more-apps"><a href="https://darosel.github.io/darosel-apps/"><span lang="sv" data-l="sv" hidden>Fler appar från Darosel.Apps</span><span lang="fi" data-l="fi" hidden>Lisää appeja: Darosel.Apps</span><span lang="nb" data-l="nb" hidden>Flere apper fra Darosel.Apps</span><span lang="da" data-l="da" hidden>Flere apps fra Darosel.Apps</span><span lang="en" data-l="en">More apps from Darosel.Apps</span></a></p>
 
   <footer>
-    <nav class="pages"><a href="privacy">Privacy Policy</a><a href="support">Help</a><a href="mailto:darosel.apps@gmail.com">Contact</a></nav>
+    <nav class="pages"><a href="privacy"><span lang="sv" data-l="sv" hidden>Sekretesspolicy</span><span lang="fi" data-l="fi" hidden>Tietosuojakäytäntö</span><span lang="nb" data-l="nb" hidden>Personvernerklæring</span><span lang="da" data-l="da" hidden>Privatlivspolitik</span><span lang="en" data-l="en">Privacy Policy</span></a><a href="support"><span lang="sv" data-l="sv" hidden>Hjälp</span><span lang="fi" data-l="fi" hidden>Ohje</span><span lang="nb" data-l="nb" hidden>Hjelp</span><span lang="da" data-l="da" hidden>Hjælp</span><span lang="en" data-l="en">Help</span></a><a href="mailto:darosel.apps@gmail.com"><span lang="sv" data-l="sv" hidden>Kontakt</span><span lang="fi" data-l="fi" hidden>Yhteystiedot</span><span lang="nb" data-l="nb" hidden>Kontakt</span><span lang="da" data-l="da" hidden>Kontakt</span><span lang="en" data-l="en">Contact</span></a></nav>
     <p>KeyHarbor · Darosel.Apps</p>
   </footer>
 </main>
+<script src="assets/lang.js"></script>
 </body>
 </html>

@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>KeyHarbor Privacy Policy</title>
+<meta name="description" content="KeyHarbor collects no data. Everything is stored encrypted on your iPhone.">
+<meta name="x-title-sv" content="Sekretesspolicy för KeyHarbor">
+<meta name="x-title-fi" content="KeyHarborin tietosuojakäytäntö">
+<meta name="x-title-nb" content="Personvernerklæring for KeyHarbor">
+<meta name="x-title-da" content="Privatlivspolitik for KeyHarbor">
+<meta name="x-title-en" content="KeyHarbor Privacy Policy">
+<meta name="x-desc-sv" content="KeyHarbor samlar inte in några uppgifter. Allt sparas krypterat i din iPhone.">
+<meta name="x-desc-fi" content="KeyHarbor ei kerää tietoja. Kaikki tallennetaan salattuna iPhoneesi.">
+<meta name="x-desc-nb" content="KeyHarbor samler ikke inn data. Alt lagres kryptert på iPhonen din.">
+<meta name="x-desc-da" content="KeyHarbor indsamler ingen data. Alt gemmes krypteret på din iPhone.">
+<meta name="x-desc-en" content="KeyHarbor collects no data. Everything is stored encrypted on your iPhone.">
+<link rel="alternate" hreflang="sv" href="https://darosel.github.io/keyharbor/privacy?lang=sv">
+<link rel="alternate" hreflang="fi" href="https://darosel.github.io/keyharbor/privacy?lang=fi">
+<link rel="alternate" hreflang="nb" href="https://darosel.github.io/keyharbor/privacy?lang=nb">
+<link rel="alternate" hreflang="da" href="https://darosel.github.io/keyharbor/privacy?lang=da">
+<link rel="alternate" hreflang="en" href="https://darosel.github.io/keyharbor/privacy?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://darosel.github.io/keyharbor/privacy">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
 :root { --bg:#0B1626; --surface:#15233A; --text:#EEF3F8; --muted:#9FB0C5; --accent:#6FA8EB; --line:#22344F; color-scheme: dark; }
@@ -15,11 +32,12 @@ main { max-width:680px; margin:0 auto; padding:32px 16px 64px; }
 .top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:28px; }
 .brand { display:flex; align-items:center; gap:12px; color:var(--text); text-decoration:none; font-weight:700; font-size:1.25rem; }
 .brand img { width:48px; height:48px; border-radius:11px; display:block; }
-.lang { display:flex; gap:6px; }
-.lang a { color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:600; padding:6px 14px; border-radius:999px; border:1px solid var(--line); }
-.lang a[aria-current="page"] { color:var(--bg); background:var(--accent); border-color:var(--accent); }
+.lang { display:flex; flex-wrap:wrap; gap:6px; }
+.lang button { background:none; color:var(--muted); cursor:pointer; font:inherit; font-size:.9rem; font-weight:600; padding:6px 14px; border-radius:999px; border:1px solid var(--line); }
+.lang button[aria-pressed="true"] { color:var(--bg); background:var(--accent); border-color:var(--accent); }
 h1 { font-size:1.7rem; line-height:1.25; margin:0 0 6px; }
 .updated { color:var(--muted); font-size:.9rem; margin:0 0 24px; }
+.updated.note { margin-bottom:4px; }
 .intro { font-size:1.05rem; margin:0 0 20px; }
 .card { background:var(--surface); border-radius:16px; padding:18px 20px; margin:0 0 12px; }
 .card h2 { font-size:1.02rem; margin:0 0 6px; color:var(--accent); }
@@ -30,17 +48,209 @@ footer { margin-top:32px; color:var(--muted); font-size:.9rem; }
 footer p { margin:.3em 0; }
 nav.pages { margin-top:8px; }
 nav.pages a { margin-right:16px; }
+[hidden] { display:none !important; }
 </style>
 </head>
 <body>
 <main>
   <header class="top">
     <span class="brand"><img src="logo.svg" alt="" width="48" height="48">KeyHarbor</span>
-    <nav class="lang" aria-label="Language">
-      <a href="sv/privacy" hreflang="sv" lang="sv">Svenska</a>
-      <a href="privacy" hreflang="en" lang="en" aria-current="page">English</a>
+    <nav class="lang" aria-label="Language" data-aria-sv="Språk" data-aria-fi="Kieli" data-aria-nb="Språk" data-aria-da="Sprog" data-aria-en="Language">
+      <button type="button" data-lang="sv" lang="sv" aria-label="Svenska">Svenska</button>
+      <button type="button" data-lang="fi" lang="fi" aria-label="Suomi">Suomi</button>
+      <button type="button" data-lang="nb" lang="nb" aria-label="Norsk">Norsk</button>
+      <button type="button" data-lang="da" lang="da" aria-label="Dansk">Dansk</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English">English</button>
     </nav>
   </header>
+  <div lang="sv" data-l="sv" hidden>
+  <h1>Sekretesspolicy för KeyHarbor</h1>
+  <p class="updated">Senast uppdaterad: 29 november 2026</p>
+  <p class="intro">KeyHarbor är gjord av Darosel.Apps. Appen är byggd så att dina uppgifter stannar hos dig.</p>
+    <section class="card">
+      <h2>Vi samlar inte in någon data</h2>
+      <p>KeyHarbor har inget konto och ingen server. Appen skickar inga uppgifter till oss eller till någon annan, och den innehåller ingen analys, ingen reklam och ingen spårning.</p>
+    </section>
+    <section class="card">
+      <h2>Var dina uppgifter finns</h2>
+      <p>Allt du sparar i KeyHarbor lagras krypterat på din iPhone. Vi kan inte läsa det och kan inte återställa det åt dig.</p>
+    </section>
+    <section class="card">
+      <h2>Bilder</h2>
+      <p>Du kan lägga till en bild på ett kvitto eller en anteckning. Du väljer den i Apples bildväljare: KeyHarbor får bara den bild du väljer och kommer inte åt resten av dina bilder. Bilden sparas krypterad i din iPhone, utan plats- och kamerauppgifter, och lämnar telefonen bara i din egen backupfil.</p>
+    </section>
+    <section class="card">
+      <h2>Backup</h2>
+      <p>Du kan själv skapa en krypterad backupfil med ett eget lösenord. Du bestämmer var filen sparas och vem som får den. Om du har iPhones egen säkerhetskopiering påslagen kan appens krypterade data ingå i den, enligt dina inställningar hos Apple.</p>
+    </section>
+    <section class="card">
+      <h2>Face ID och Touch ID</h2>
+      <p>Face ID och Touch ID sköts av din iPhone. KeyHarbor får bara veta om upplåsningen lyckades och om inställningarna för Face ID eller Touch ID har ändrats, och ser aldrig ditt ansikte eller fingeravtryck.</p>
+    </section>
+    <section class="card">
+      <h2>Köp</h2>
+      <p>Köp i appen hanteras av Apple. Vi får inga betalningsuppgifter.</p>
+      <p>Provperiodens startdatum sparas i iPhones nyckelring, bara på den här telefonen, så att provperioden inte börjar om om appen tas bort och installeras igen. Datumet lämnar aldrig telefonen.</p>
+    </section>
+    <section class="card">
+      <h2>Urklipp</h2>
+      <p>Det du kopierar från KeyHarbor rensas automatiskt från urklippet efter en kort stund.</p>
+    </section>
+    <section class="card">
+      <h2>Länkar</h2>
+      <p>Länkar i appen öppnas i Safari eller App Store, där deras egna villkor gäller.</p>
+    </section>
+    <section class="card">
+      <h2>Ändringar</h2>
+      <p>Om policyn ändras publiceras den nya versionen på den här sidan.</p>
+    </section>
+    <section class="card">
+      <h2>Kontakt</h2>
+      <p><a href="mailto:darosel.apps@gmail.com">darosel.apps@gmail.com</a></p>
+    </section>
+  </div>
+  <div lang="fi" data-l="fi" hidden>
+  <h1>KeyHarborin tietosuojakäytäntö</h1>
+  <p class="updated note">Jos kieliversioiden välillä on eroja, englanninkielinen versio on voimassa.</p>
+  <p class="updated">Päivitetty viimeksi: 29. marraskuuta 2026</p>
+  <p class="intro">KeyHarborin on tehnyt Darosel.Apps. Sovellus on rakennettu niin, että tietosi pysyvät sinulla.</p>
+    <section class="card">
+      <h2>Emme kerää mitään tietoja</h2>
+      <p>KeyHarborissa ei ole tiliä eikä palvelinta. Sovellus ei lähetä tietoja meille eikä kenellekään muulle, eikä siinä ole analytiikkaa, mainoksia tai seurantaa.</p>
+    </section>
+    <section class="card">
+      <h2>Missä tietosi ovat</h2>
+      <p>Kaikki, mitä tallennat KeyHarboriin, säilytetään salattuna iPhonessasi. Emme voi lukea sitä emmekä palauttaa sitä puolestasi.</p>
+    </section>
+    <section class="card">
+      <h2>Kuvat</h2>
+      <p>Voit lisätä kuvan kuittiin tai muistiinpanoon. Valitset sen Applen kuvanvalitsimessa: KeyHarbor saa vain valitsemasi kuvan eikä pääse muihin kuviisi. Kuva tallennetaan salattuna iPhoneesi ilman sijainti- tai kameratietoja, ja se lähtee puhelimesta vain omassa varmuuskopiotiedostossasi.</p>
+    </section>
+    <section class="card">
+      <h2>Varmuuskopio</h2>
+      <p>Voit luoda salatun varmuuskopiotiedoston, jolla on oma salasana. Päätät itse, minne tiedosto tallennetaan ja kuka sen saa. Jos käytät iPhonen omaa varmuuskopiointia, sovelluksen salatut tiedot voivat sisältyä siihen Apple-asetustesi mukaan.</p>
+    </section>
+    <section class="card">
+      <h2>Face ID ja Touch ID</h2>
+      <p>Face ID:n ja Touch ID:n hoitaa iPhonesi. KeyHarbor saa tietää vain, onnistuiko avaaminen ja ovatko Face ID:n tai Touch ID:n asetukset muuttuneet. Se ei koskaan näe kasvojasi tai sormenjälkeäsi.</p>
+    </section>
+    <section class="card">
+      <h2>Ostot</h2>
+      <p>Sovelluksen sisäiset ostot käsittelee Apple. Emme saa mitään maksutietoja.</p>
+      <p>Ilmaisen kokeilujakson alkamispäivä tallennetaan iPhonen avainnippuun, vain tähän puhelimeen, jotta kokeilujakso ei ala alusta, jos sovellus poistetaan ja asennetaan uudelleen. Päivämäärä ei koskaan lähde puhelimesta.</p>
+    </section>
+    <section class="card">
+      <h2>Leikepöytä</h2>
+      <p>KeyHarborista kopioimasi sisältö tyhjennetään leikepöydältä automaattisesti hetken kuluttua.</p>
+    </section>
+    <section class="card">
+      <h2>Linkit</h2>
+      <p>Sovelluksen linkit avautuvat Safarissa tai App Storessa, joissa sovelletaan niiden omia ehtoja.</p>
+    </section>
+    <section class="card">
+      <h2>Muutokset</h2>
+      <p>Jos tämä käytäntö muuttuu, uusi versio julkaistaan tällä sivulla.</p>
+    </section>
+    <section class="card">
+      <h2>Yhteystiedot</h2>
+      <p><a href="mailto:darosel.apps@gmail.com">darosel.apps@gmail.com</a></p>
+    </section>
+  </div>
+  <div lang="nb" data-l="nb" hidden>
+  <h1>Personvernerklæring for KeyHarbor</h1>
+  <p class="updated note">Ved forskjeller mellom språkversjonene gjelder den engelske.</p>
+  <p class="updated">Sist oppdatert: 29. november 2026</p>
+  <p class="intro">KeyHarbor er laget av Darosel.Apps. Appen er bygget slik at opplysningene dine blir hos deg.</p>
+    <section class="card">
+      <h2>Vi samler ikke inn noen data</h2>
+      <p>KeyHarbor har ingen konto og ingen server. Appen sender ingen opplysninger til oss eller noen andre, og den inneholder ingen analyse, ingen reklame og ingen sporing.</p>
+    </section>
+    <section class="card">
+      <h2>Hvor opplysningene dine er</h2>
+      <p>Alt du lagrer i KeyHarbor, ligger kryptert på iPhonen din. Vi kan ikke lese det og kan ikke gjenopprette det for deg.</p>
+    </section>
+    <section class="card">
+      <h2>Bilder</h2>
+      <p>Du kan legge til et bilde på en kvittering eller et notat. Du velger det i Apples bildevelger: KeyHarbor får bare bildet du velger, og har ikke tilgang til resten av bildene dine. Bildet lagres kryptert på iPhonen din, uten posisjons- eller kameraopplysninger, og forlater telefonen bare i din egen sikkerhetskopifil.</p>
+    </section>
+    <section class="card">
+      <h2>Sikkerhetskopi</h2>
+      <p>Du kan selv lage en kryptert sikkerhetskopifil med eget passord. Du bestemmer hvor filen lagres, og hvem som får den. Hvis du bruker iPhonens egen sikkerhetskopiering, kan appens krypterte data være med der, avhengig av innstillingene dine hos Apple.</p>
+    </section>
+    <section class="card">
+      <h2>Face ID og Touch ID</h2>
+      <p>Face ID og Touch ID håndteres av iPhonen din. KeyHarbor får bare vite om opplåsingen lyktes, og om innstillingene for Face ID eller Touch ID er endret, og ser aldri ansiktet eller fingeravtrykket ditt.</p>
+    </section>
+    <section class="card">
+      <h2>Kjøp</h2>
+      <p>Kjøp i appen håndteres av Apple. Vi får ingen betalingsopplysninger.</p>
+      <p>Startdatoen for den gratis prøveperioden lagres i iPhonens nøkkelring, bare på denne telefonen, slik at prøveperioden ikke starter på nytt hvis appen slettes og installeres igjen. Datoen forlater aldri telefonen.</p>
+    </section>
+    <section class="card">
+      <h2>Utklippstavle</h2>
+      <p>Det du kopierer fra KeyHarbor, fjernes automatisk fra utklippstavlen etter kort tid.</p>
+    </section>
+    <section class="card">
+      <h2>Lenker</h2>
+      <p>Lenker i appen åpnes i Safari eller App Store, der deres egne vilkår gjelder.</p>
+    </section>
+    <section class="card">
+      <h2>Endringer</h2>
+      <p>Hvis denne erklæringen endres, publiseres den nye versjonen på denne siden.</p>
+    </section>
+    <section class="card">
+      <h2>Kontakt</h2>
+      <p><a href="mailto:darosel.apps@gmail.com">darosel.apps@gmail.com</a></p>
+    </section>
+  </div>
+  <div lang="da" data-l="da" hidden>
+  <h1>Privatlivspolitik for KeyHarbor</h1>
+  <p class="updated note">Ved forskelle mellem sprogversionerne gælder den engelske.</p>
+  <p class="updated">Sidst opdateret: 29. november 2026</p>
+  <p class="intro">KeyHarbor er lavet af Darosel.Apps. Appen er bygget, så dine oplysninger bliver hos dig.</p>
+    <section class="card">
+      <h2>Vi indsamler ingen data</h2>
+      <p>KeyHarbor har ingen konto og ingen server. Appen sender ingen oplysninger til os eller andre, og den indeholder ingen analyse, ingen reklamer og ingen sporing.</p>
+    </section>
+    <section class="card">
+      <h2>Hvor dine oplysninger er</h2>
+      <p>Alt, hvad du gemmer i KeyHarbor, ligger krypteret på din iPhone. Vi kan ikke læse det og kan ikke gendanne det for dig.</p>
+    </section>
+    <section class="card">
+      <h2>Fotos</h2>
+      <p>Du kan føje et foto til en kvittering eller en note. Du vælger det i Apples fotovælger: KeyHarbor får kun det foto, du vælger, og har ikke adgang til resten af dine fotos. Fotoet gemmes krypteret på din iPhone uden lokalitets- eller kameraoplysninger og forlader kun telefonen i din egen sikkerhedskopifil.</p>
+    </section>
+    <section class="card">
+      <h2>Sikkerhedskopi</h2>
+      <p>Du kan selv oprette en krypteret sikkerhedskopifil med sin egen adgangskode. Du bestemmer, hvor filen gemmes, og hvem der får den. Hvis du bruger iPhones egen sikkerhedskopiering, kan appens krypterede data indgå i den, afhængigt af dine indstillinger hos Apple.</p>
+    </section>
+    <section class="card">
+      <h2>Face ID og Touch ID</h2>
+      <p>Face ID og Touch ID klares af din iPhone. KeyHarbor får kun at vide, om oplåsningen lykkedes, og om indstillingerne for Face ID eller Touch ID er ændret, og ser aldrig dit ansigt eller fingeraftryk.</p>
+    </section>
+    <section class="card">
+      <h2>Køb</h2>
+      <p>Køb i appen håndteres af Apple. Vi får ingen betalingsoplysninger.</p>
+      <p>Startdatoen for den gratis prøveperiode gemmes i iPhones nøglering, kun på denne telefon, så prøveperioden ikke starter forfra, hvis appen slettes og installeres igen. Datoen forlader aldrig telefonen.</p>
+    </section>
+    <section class="card">
+      <h2>Udklipsholder</h2>
+      <p>Det, du kopierer fra KeyHarbor, slettes automatisk fra udklipsholderen efter kort tid.</p>
+    </section>
+    <section class="card">
+      <h2>Links</h2>
+      <p>Links i appen åbner i Safari eller App Store, hvor deres egne vilkår gælder.</p>
+    </section>
+    <section class="card">
+      <h2>Ændringer</h2>
+      <p>Hvis denne politik ændres, offentliggøres den nye version på denne side.</p>
+    </section>
+    <section class="card">
+      <h2>Kontakt</h2>
+      <p><a href="mailto:darosel.apps@gmail.com">darosel.apps@gmail.com</a></p>
+    </section>
+  </div>
+  <div lang="en" data-l="en">
   <h1>KeyHarbor Privacy Policy</h1>
   <p class="updated">Last updated: November 29, 2026</p>
   <p class="intro">KeyHarbor is made by Darosel.Apps. The app is built so that your information stays with you.</p>
@@ -85,10 +295,12 @@ nav.pages a { margin-right:16px; }
       <h2>Contact</h2>
       <p><a href="mailto:darosel.apps@gmail.com">darosel.apps@gmail.com</a></p>
     </section>
+  </div>
   <footer>
     <p>KeyHarbor · Darosel.Apps</p>
-    <nav class="pages"><a href="support">Help</a></nav>
+    <nav class="pages"><a href="support"><span lang="sv" data-l="sv" hidden>Hjälp</span><span lang="fi" data-l="fi" hidden>Ohje</span><span lang="nb" data-l="nb" hidden>Hjelp</span><span lang="da" data-l="da" hidden>Hjælp</span><span lang="en" data-l="en">Help</span></a></nav>
   </footer>
 </main>
+<script src="assets/lang.js"></script>
 </body>
 </html>

@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>KeyHarbor Help</title>
+<meta name="description" content="Answers to common questions about KeyHarbor: PIN, backup, a new phone and purchases.">
+<meta name="x-title-sv" content="Hjälp med KeyHarbor">
+<meta name="x-title-fi" content="KeyHarborin ohje">
+<meta name="x-title-nb" content="Hjelp med KeyHarbor">
+<meta name="x-title-da" content="Hjælp til KeyHarbor">
+<meta name="x-title-en" content="KeyHarbor Help">
+<meta name="x-desc-sv" content="Svar på vanliga frågor om KeyHarbor: PIN-kod, backup, ny telefon och köp.">
+<meta name="x-desc-fi" content="Vastauksia yleisiin KeyHarbor-kysymyksiin: PIN-koodi, varmuuskopio, uusi puhelin ja ostot.">
+<meta name="x-desc-nb" content="Svar på vanlige spørsmål om KeyHarbor: PIN-kode, sikkerhetskopi, ny telefon og kjøp.">
+<meta name="x-desc-da" content="Svar på almindelige spørgsmål om KeyHarbor: pinkode, sikkerhedskopi, ny telefon og køb.">
+<meta name="x-desc-en" content="Answers to common questions about KeyHarbor: PIN, backup, a new phone and purchases.">
+<link rel="alternate" hreflang="sv" href="https://darosel.github.io/keyharbor/support?lang=sv">
+<link rel="alternate" hreflang="fi" href="https://darosel.github.io/keyharbor/support?lang=fi">
+<link rel="alternate" hreflang="nb" href="https://darosel.github.io/keyharbor/support?lang=nb">
+<link rel="alternate" hreflang="da" href="https://darosel.github.io/keyharbor/support?lang=da">
+<link rel="alternate" hreflang="en" href="https://darosel.github.io/keyharbor/support?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://darosel.github.io/keyharbor/support">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
 :root { --bg:#0B1626; --surface:#15233A; --text:#EEF3F8; --muted:#9FB0C5; --accent:#6FA8EB; --line:#22344F; color-scheme: dark; }
@@ -15,9 +32,9 @@ main { max-width:680px; margin:0 auto; padding:32px 16px 64px; }
 .top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:28px; }
 .brand { display:flex; align-items:center; gap:12px; color:var(--text); text-decoration:none; font-weight:700; font-size:1.25rem; }
 .brand img { width:48px; height:48px; border-radius:11px; display:block; }
-.lang { display:flex; gap:6px; }
-.lang a { color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:600; padding:6px 14px; border-radius:999px; border:1px solid var(--line); }
-.lang a[aria-current="page"] { color:var(--bg); background:var(--accent); border-color:var(--accent); }
+.lang { display:flex; flex-wrap:wrap; gap:6px; }
+.lang button { background:none; color:var(--muted); cursor:pointer; font:inherit; font-size:.9rem; font-weight:600; padding:6px 14px; border-radius:999px; border:1px solid var(--line); }
+.lang button[aria-pressed="true"] { color:var(--bg); background:var(--accent); border-color:var(--accent); }
 h1 { font-size:1.7rem; line-height:1.25; margin:0 0 6px; }
 .updated { color:var(--muted); font-size:.9rem; margin:0 0 24px; }
 .intro { font-size:1.05rem; margin:0 0 20px; }
@@ -30,17 +47,198 @@ footer { margin-top:32px; color:var(--muted); font-size:.9rem; }
 footer p { margin:.3em 0; }
 nav.pages { margin-top:8px; }
 nav.pages a { margin-right:16px; }
+[hidden] { display:none !important; }
 </style>
 </head>
 <body>
 <main>
   <header class="top">
     <span class="brand"><img src="logo.svg" alt="" width="48" height="48">KeyHarbor</span>
-    <nav class="lang" aria-label="Language">
-      <a href="sv/support" hreflang="sv" lang="sv">Svenska</a>
-      <a href="support" hreflang="en" lang="en" aria-current="page">English</a>
+    <nav class="lang" aria-label="Language" data-aria-sv="Språk" data-aria-fi="Kieli" data-aria-nb="Språk" data-aria-da="Sprog" data-aria-en="Language">
+      <button type="button" data-lang="sv" lang="sv" aria-label="Svenska">Svenska</button>
+      <button type="button" data-lang="fi" lang="fi" aria-label="Suomi">Suomi</button>
+      <button type="button" data-lang="nb" lang="nb" aria-label="Norsk">Norsk</button>
+      <button type="button" data-lang="da" lang="da" aria-label="Dansk">Dansk</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English">English</button>
     </nav>
   </header>
+  <div lang="sv" data-l="sv" hidden>
+  <h1>Hjälp med KeyHarbor</h1>
+  <p class="updated">Senast uppdaterad: 22 november 2026</p>
+    <section class="card">
+      <h2>Jag har glömt min PIN-kod</h2>
+      <p>Efter fem fel spärras PIN-koden. Tryck på <span class="ui">Bekräfta med Face ID</span> (<span class="ui">Bekräfta med Touch ID</span> på en iPhone med hemknapp) och välj en ny PIN-kod.</p>
+    </section>
+    <section class="card">
+      <h2>Face ID eller Touch ID fungerar inte och jag har glömt PIN-koden</h2>
+      <p>Då behöver du din backupfil. Radera appen, installera den igen, välj en ny PIN-kod och gå till <span class="ui">Inställningar &gt; Importera backup</span>.</p>
+    </section>
+    <section class="card">
+      <h2>Jag ska byta telefon</h2>
+      <p>Gå till <span class="ui">Inställningar &gt; Exportera backup</span> på den gamla telefonen och spara filen. Installera KeyHarbor på den nya, välj en PIN-kod och importera filen.</p>
+    </section>
+    <section class="card">
+      <h2>Jag har glömt lösenordet till min backupfil</h2>
+      <p>Lösenordet går inte att återställa. Kommer du fortfarande in i appen gör du en ny export med ett nytt lösenord.</p>
+    </section>
+    <section class="card">
+      <h2>Jag har köpt appen men den är låst</h2>
+      <p>Gå till <span class="ui">Inställningar &gt; Återställ köp</span>. Du behöver vara inloggad med samma Apple-ID som när du köpte.</p>
+    </section>
+    <section class="card">
+      <h2>Vad händer när provperioden är slut</h2>
+      <p>Du kan fortfarande se, kopiera, söka, exportera och importera dina uppgifter. För att lägga till och ändra låser du upp appen med ett engångsköp.</p>
+    </section>
+    <section class="card">
+      <h2>Ta bort flera favoriter eller poster på en gång</h2>
+      <p>Favoriter: tryck på <span class="ui">Favoriter</span> igen, välj <span class="ui">Välj och ta bort</span>, tryck på favoriterna och sedan på <span class="ui">Ta bort</span>. Du kan ta bort dem bara från Favoriter eller radera dem helt. Lista: tryck på <span class="ui">Välj</span>, bocka för posterna och välj <span class="ui">Färg</span>, <span class="ui">Favorit</span> eller <span class="ui">Radera</span>. Du kan ångra direkt efteråt.</p>
+    </section>
+    <section class="card">
+      <h2>Importera en äldre backup</h2>
+      <p>En import lägger till de poster i filen som inte redan finns i appen och skriver aldrig över något. Poster som du har raderat efter att backupen gjordes kommer därför tillbaka när du importerar den.</p>
+    </section>
+    <section class="card">
+      <h2>Skickas mina uppgifter någonstans</h2>
+      <p>Nej. Allt ligger krypterat på din iPhone.</p>
+    </section>
+    <section class="card">
+      <h2>Kontakt</h2>
+      <p><a href="mailto:darosel.apps@gmail.com">darosel.apps@gmail.com</a></p>
+    </section>
+  </div>
+  <div lang="fi" data-l="fi" hidden>
+  <h1>KeyHarborin ohje</h1>
+  <p class="updated">Päivitetty viimeksi: 22. marraskuuta 2026</p>
+    <section class="card">
+      <h2>Unohdin PIN-koodini</h2>
+      <p>Viiden väärän yrityksen jälkeen PIN-koodi lukitaan. Napauta <span class="ui">Vahvista Face ID:llä</span> (<span class="ui">Vahvista Touch ID:llä</span> iPhonessa, jossa on Koti-painike) ja valitse uusi PIN-koodi.</p>
+    </section>
+    <section class="card">
+      <h2>Face ID tai Touch ID ei toimi ja unohdin PIN-koodini</h2>
+      <p>Tarvitset varmuuskopiotiedostosi. Poista sovellus, asenna se uudelleen, valitse uusi PIN-koodi ja siirry kohtaan <span class="ui">Asetukset &gt; Tuo varmuuskopio</span>.</p>
+    </section>
+    <section class="card">
+      <h2>Vaihdan puhelinta</h2>
+      <p>Siirry vanhassa puhelimessa kohtaan <span class="ui">Asetukset &gt; Vie varmuuskopio</span> ja tallenna tiedosto. Asenna KeyHarbor uuteen puhelimeen, valitse PIN-koodi ja tuo tiedosto.</p>
+    </section>
+    <section class="card">
+      <h2>Unohdin varmuuskopiotiedostoni salasanan</h2>
+      <p>Salasanaa ei voi palauttaa. Jos pääset vielä sovellukseen, tee uusi vienti uudella salasanalla.</p>
+    </section>
+    <section class="card">
+      <h2>Ostin sovelluksen, mutta se on lukittu</h2>
+      <p>Siirry kohtaan <span class="ui">Asetukset &gt; Palauta osto</span>. Sinun on oltava kirjautuneena samalla Apple ID:llä, jolla teit oston.</p>
+    </section>
+    <section class="card">
+      <h2>Mitä tapahtuu, kun kokeilujakso päättyy</h2>
+      <p>Voit edelleen katsoa, kopioida, hakea, viedä ja tuoda tietojasi. Kun haluat lisätä ja muokata, avaa sovellus kertaostolla.</p>
+    </section>
+    <section class="card">
+      <h2>Usean suosikin tai kohteen poistaminen kerralla</h2>
+      <p>Suosikit: napauta <span class="ui">Suosikit</span> uudelleen, valitse <span class="ui">Valitse ja poista</span>, napauta suosikkeja ja sitten <span class="ui">Poista</span>. Voit poistaa ne vain suosikeista tai kokonaan. Luettelo: napauta <span class="ui">Valitse</span>, merkitse kohteet ja valitse <span class="ui">Väri</span>, <span class="ui">Lisää suosikkeihin</span> tai <span class="ui">Poista</span>. Voit kumota toiminnon heti sen jälkeen.</p>
+    </section>
+    <section class="card">
+      <h2>Vanhemman varmuuskopion tuominen</h2>
+      <p>Tuonti lisää tiedostosta ne kohteet, joita sovelluksessa ei vielä ole, eikä koskaan korvaa mitään. Varmuuskopion tekemisen jälkeen poistamasi kohteet palaavat siksi, kun tuot sen.</p>
+    </section>
+    <section class="card">
+      <h2>Lähetetäänkö tietojani jonnekin</h2>
+      <p>Ei. Kaikki on tallennettu salattuna iPhoneesi.</p>
+    </section>
+    <section class="card">
+      <h2>Yhteystiedot</h2>
+      <p><a href="mailto:darosel.apps@gmail.com">darosel.apps@gmail.com</a></p>
+    </section>
+  </div>
+  <div lang="nb" data-l="nb" hidden>
+  <h1>Hjelp med KeyHarbor</h1>
+  <p class="updated">Sist oppdatert: 22. november 2026</p>
+    <section class="card">
+      <h2>Jeg har glemt PIN-koden</h2>
+      <p>Etter fem feil forsøk sperres PIN-koden. Trykk på <span class="ui">Bekreft med Face ID</span> (<span class="ui">Bekreft med Touch ID</span> på en iPhone med hjemknapp) og velg en ny PIN-kode.</p>
+    </section>
+    <section class="card">
+      <h2>Face ID eller Touch ID virker ikke, og jeg har glemt PIN-koden</h2>
+      <p>Da trenger du sikkerhetskopifilen din. Slett appen, installer den på nytt, velg en ny PIN-kode og gå til <span class="ui">Innstillinger &gt; Importer sikkerhetskopi</span>.</p>
+    </section>
+    <section class="card">
+      <h2>Jeg skal bytte telefon</h2>
+      <p>Gå til <span class="ui">Innstillinger &gt; Eksporter sikkerhetskopi</span> på den gamle telefonen og lagre filen. Installer KeyHarbor på den nye, velg en PIN-kode og importer filen.</p>
+    </section>
+    <section class="card">
+      <h2>Jeg har glemt passordet til sikkerhetskopifilen</h2>
+      <p>Passordet kan ikke gjenopprettes. Hvis du fortsatt kommer inn i appen, lager du en ny eksport med et nytt passord.</p>
+    </section>
+    <section class="card">
+      <h2>Jeg har kjøpt appen, men den er låst</h2>
+      <p>Gå til <span class="ui">Innstillinger &gt; Gjenopprett kjøp</span>. Du må være logget inn med samme Apple-ID som du brukte ved kjøpet.</p>
+    </section>
+    <section class="card">
+      <h2>Hva skjer når prøveperioden er over</h2>
+      <p>Du kan fortsatt se, kopiere, søke i, eksportere og importere opplysningene dine. For å legge til og redigere låser du opp appen med et engangskjøp.</p>
+    </section>
+    <section class="card">
+      <h2>Fjerne flere favoritter eller oppføringer på én gang</h2>
+      <p>Favoritter: Trykk på <span class="ui">Favoritter</span> en gang til, velg <span class="ui">Velg og fjern</span>, trykk på favorittene og deretter på <span class="ui">Fjern</span>. Du kan fjerne dem bare fra Favoritter eller slette dem helt. Liste: Trykk på <span class="ui">Velg</span>, merk oppføringene og velg <span class="ui">Farge</span>, <span class="ui">Legg i Favoritter</span> eller <span class="ui">Slett</span>. Du kan angre rett etterpå.</p>
+    </section>
+    <section class="card">
+      <h2>Importere en eldre sikkerhetskopi</h2>
+      <p>En import legger til oppføringene i filen som ikke allerede finnes i appen, og overskriver aldri noe. Oppføringer du har slettet etter at sikkerhetskopien ble laget, kommer derfor tilbake når du importerer den.</p>
+    </section>
+    <section class="card">
+      <h2>Sendes opplysningene mine noe sted</h2>
+      <p>Nei. Alt ligger kryptert på iPhonen din.</p>
+    </section>
+    <section class="card">
+      <h2>Kontakt</h2>
+      <p><a href="mailto:darosel.apps@gmail.com">darosel.apps@gmail.com</a></p>
+    </section>
+  </div>
+  <div lang="da" data-l="da" hidden>
+  <h1>Hjælp til KeyHarbor</h1>
+  <p class="updated">Sidst opdateret: 22. november 2026</p>
+    <section class="card">
+      <h2>Jeg har glemt min pinkode</h2>
+      <p>Efter fem forkerte forsøg spærres pinkoden. Tryk på <span class="ui">Bekræft med Face ID</span> (<span class="ui">Bekræft med Touch ID</span> på en iPhone med knappen Hjem), og vælg en ny pinkode.</p>
+    </section>
+    <section class="card">
+      <h2>Face ID eller Touch ID virker ikke, og jeg har glemt min pinkode</h2>
+      <p>Så skal du bruge din sikkerhedskopifil. Slet appen, installér den igen, vælg en ny pinkode, og gå til <span class="ui">Indstillinger &gt; Importér sikkerhedskopi</span>.</p>
+    </section>
+    <section class="card">
+      <h2>Jeg skal have ny telefon</h2>
+      <p>Gå til <span class="ui">Indstillinger &gt; Eksportér sikkerhedskopi</span> på den gamle telefon, og gem filen. Installér KeyHarbor på den nye, vælg en pinkode, og importér filen.</p>
+    </section>
+    <section class="card">
+      <h2>Jeg har glemt adgangskoden til min sikkerhedskopifil</h2>
+      <p>Adgangskoden kan ikke gendannes. Hvis du stadig kan komme ind i appen, så lav en ny eksport med en ny adgangskode.</p>
+    </section>
+    <section class="card">
+      <h2>Jeg har købt appen, men den er låst</h2>
+      <p>Gå til <span class="ui">Indstillinger &gt; Gendan køb</span>. Du skal være logget ind med det samme Apple-id, som du brugte ved købet.</p>
+    </section>
+    <section class="card">
+      <h2>Hvad sker der, når prøveperioden slutter</h2>
+      <p>Du kan stadig se, kopiere, søge i, eksportere og importere dine oplysninger. For at tilføje og redigere låser du appen op med et engangskøb.</p>
+    </section>
+    <section class="card">
+      <h2>Fjern flere favoritter eller poster på én gang</h2>
+      <p>Favoritter: Tryk på <span class="ui">Favoritter</span> igen, vælg <span class="ui">Vælg og fjern</span>, tryk på favoritterne og derefter på <span class="ui">Fjern</span>. Du kan fjerne dem kun fra Favoritter eller slette dem helt. Liste: Tryk på <span class="ui">Vælg</span>, markér posterne, og vælg <span class="ui">Farve</span>, <span class="ui">Læg i Favoritter</span> eller <span class="ui">Slet</span>. Du kan fortryde lige bagefter.</p>
+    </section>
+    <section class="card">
+      <h2>Importér en ældre sikkerhedskopi</h2>
+      <p>En import tilføjer de poster i filen, som ikke allerede findes i appen, og overskriver aldrig noget. Poster, du har slettet, efter at sikkerhedskopien blev lavet, kommer derfor tilbage, når du importerer den.</p>
+    </section>
+    <section class="card">
+      <h2>Sendes mine oplysninger nogen steder hen</h2>
+      <p>Nej. Alt ligger krypteret på din iPhone.</p>
+    </section>
+    <section class="card">
+      <h2>Kontakt</h2>
+      <p><a href="mailto:darosel.apps@gmail.com">darosel.apps@gmail.com</a></p>
+    </section>
+  </div>
+  <div lang="en" data-l="en">
   <h1>KeyHarbor Help</h1>
   <p class="updated">Last updated: November 22, 2026</p>
     <section class="card">
@@ -83,10 +281,12 @@ nav.pages a { margin-right:16px; }
       <h2>Contact</h2>
       <p><a href="mailto:darosel.apps@gmail.com">darosel.apps@gmail.com</a></p>
     </section>
+  </div>
   <footer>
     <p>KeyHarbor · Darosel.Apps</p>
-    <nav class="pages"><a href="privacy">Privacy Policy</a></nav>
+    <nav class="pages"><a href="privacy"><span lang="sv" data-l="sv" hidden>Sekretesspolicy</span><span lang="fi" data-l="fi" hidden>Tietosuojakäytäntö</span><span lang="nb" data-l="nb" hidden>Personvernerklæring</span><span lang="da" data-l="da" hidden>Privatlivspolitik</span><span lang="en" data-l="en">Privacy Policy</span></a></nav>
   </footer>
 </main>
+<script src="assets/lang.js"></script>
 </body>
 </html>
